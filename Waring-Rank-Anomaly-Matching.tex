@@ -1,0 +1,732 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Arithmetic Lower Bounds on Chiral Fermion Spectra via the Integral Waring Rank of U(1)\textasciicircum n 't Hooft Anomalies}, pdfauthor={Ali Reza Motavalli}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\U}{U}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\colspace}{colspace}
+
+% Notation introduced in the revision
+\newcommand{\cA}{\mathcal{A}}            % anomaly cubic
+\newcommand{\cC}{\mathcal{C}}            % cube lattice
+\newcommand{\RZ}{R_{\Z}}                 % integral Waring rank
+\newcommand{\RR}{R_{\R}}                 % real Waring rank
+\newcommand{\RC}{R_{\C}}                 % complex Waring rank
+\newcommand{\Qb}{\overline{Q}}           % mod-2 charge map
+\newcommand{\one}{\bar{\mathbf{1}}}      % all-ones vector mod 2
+\newcommand{\AUV}{\cA_{\mathrm{UV}}}     % UV anomaly on the faithful torus
+\newcommand{\cB}{\mathcal{B}}            % binary example
+
+\title{\textbf{Arithmetic Lower Bounds on Chiral Fermion Spectra via the Integral Waring Rank of $\U(1)^n$ 't Hooft Anomalies}}
+
+\author{Ali Reza Motavalli}
+% Contact details (email, affiliation, ORCID) can be added with \thanks{...} after the name.
+\date{December 19, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Perturbative cubic 't~Hooft anomaly matching for a compact $\U(1)^n$ global symmetry in $3+1$ dimensions writes the anomaly polynomial $\cA$ as a sum of cubes of integral linear forms, one for each massless Weyl fermion of a free infrared theory. The minimal number of fermions is therefore the \emph{integral Waring rank} $\RZ(\cA)$, an arithmetic refinement of the real rank $\RR(\cA)$ that would apply if charges were not quantized. We characterize the forms of finite rank and prove a $2$-adic bound $\RZ(\cA) \ge 2\,(n - \kappa_2(\cA)) - \rho_2(\cA)$ in terms of invariants of the anomaly tensor modulo $2$ and $8$; it gives $\RZ = 2n = 2\RR$ for $2\sum_i x_i^3$. The integral rank is not additive: $\RZ(3x^3 + 3y^3) = 5$, although $\RZ(3x^3) = 3$. For the chiral $\SU(N)$ gauge theory with an antisymmetric tensor and $N - 4$ antifundamentals, we work on the maximal torus of the faithfully acting flavor symmetry. For even $N$, any infrared phase that preserves this torus and matches its anomaly with free massless fermions contains at least $2N - 9$ of them if $N \equiv 2 \pmod 4$ and $2N - 10$ if $N \equiv 0 \pmod 4$, whereas $N - 3$ would suffice for real charges. Using the gravitational anomaly as well, we show that the spectrum of Dimopoulos, Raby and Susskind has the least possible number of fermions for $N \le 8$ but not for $N \ge 9$: at $N = 9$ eleven composites suffice instead of fifteen.
+\end{abstract}
+
+\section{Introduction}
+
+'t~Hooft anomaly matching~\cite{tHooft1980} is one of the sharpest non-perturbative tools for constraining the infrared (IR) dynamics of strongly coupled chiral gauge theories. In $3+1$ dimensions, the perturbative cubic anomaly of a compact abelian global symmetry $\U(1)^n$ is encoded in a symmetric integer $3$-tensor $\cA_{ijk} = \Tr(Q_i Q_j Q_k)$ that is invariant along the renormalization-group (RG) flow.
+
+While the Diophantine geometry of \emph{anomaly cancellation}---finding integer solutions to $\sum_a q_a^3 = 0$---has been extensively investigated in recent years~\cite{Costa2019,Allanach2020,Lohitsiri2020}, the complementary arithmetic problem for \emph{nonzero} 't~Hooft anomalies has received far less attention. If the IR theory preserves $\U(1)^n$ and matches $\cA$ by free massless Weyl fermions, one may ask not merely whether an integer solution exists, but what is the \emph{minimum number} $N_f^{\min}(\cA)$ of massless Weyl fermions required to reproduce $\cA$.
+
+In this paper we identify $N_f^{\min}(\cA)$ with the \emph{integral Waring rank} $\RZ(\cA)$ of the cubic polynomial $\cA(x) = \sum_{i,j,k} \cA_{ijk}\, x_i x_j x_k$: the least number of cubes of integral linear forms with sum $\cA$. Because the charges of a compact $\U(1)^n$ are integers, $\RZ(\cA)$ can exceed the real Waring rank $\RR(\cA)$, which is what one would obtain for the non-compact group $\R^n$. In one variable this is the classical ``easier'' Waring problem for cubes~\cite{Wright1934}; in two variables the representation of binary cubic forms by sums of cubes of integral linear forms was studied by Mordell~\cite{Mordell1936,Mordell1967}; and the degree-two analogue is Mordell's problem on sums of squares of integral linear forms~\cite{Mordell1930,Ko1937,KimOh2005}. We are not aware of earlier work relating these problems to anomaly matching. Our main results are the following.
+\begin{enumerate}
+    \item \textbf{Domain (Lemma~\ref{lem:domain}).} $\RZ(\cA)$ is finite if and only if $\cA_{ijk} \in \Z$ and $\cA_{iij} \equiv \cA_{ijj} \pmod 2$; a mixed gravitational anomaly $g$ can be matched simultaneously if and only if, in addition, $g_i \equiv \cA_{iii} \pmod 6$.
+    \item \textbf{A $2$-adic bound (Theorem~\ref{thm:2adic}, Corollary~\ref{cor:diag}).} One has $\RZ(\cA) \ge 2\,(n - \kappa_2(\cA)) - \rho_2(\cA)$, where $\rho_2$ is the rank of the bilinear form $\cA_{iij} \bmod 2$ and $\kappa_2$ is an invariant of the tensor $\cA_{ijk}$ modulo $8$. For $\cA = \sum_i c_i x_i^3$ with all $c_i \equiv 2 \pmod 4$ this gives $\RZ(\cA) \ge 2n = 2\RR(\cA)$, a gap that grows linearly with $n$, with equality for $2\sum_i x_i^3$.
+    \item \textbf{Failure of additivity (Propositions~\ref{prop:nonadd} and~\ref{prop:binary}).} $\RZ(3x^3+3y^3) = \RZ(4x^3+4y^3) = 5$ and $\RZ(10x^3+10y^3) = 4$, although $\RZ(3x^3) = 3$, $\RZ(4x^3) = 4$ and $\RZ(10x^3) = 3$. The one-variable gaps therefore do not simply add up, and the doubling in item~2 is not an instance of a general additivity principle. The binary form $2x^3 - 6xy^2$ has $\RZ = 6 = 2\RR = 3\RC$, which the $2$-adic bound does not detect.
+    \item \textbf{Chiral $\SU(N)$ on the faithful torus (Lemma~\ref{lem:faithful}, Theorem~\ref{thm:faithful}).} In the chiral $\SU(N)$ gauge theory with one antisymmetric tensor $A$ and $n = N-4$ antifundamentals $\bar{F}$, the torus that acts faithfully on gauge-invariant operators has charge lattice $D_n$, and fermion parity is an element of it. For even $N$, any IR phase that preserves this torus and matches its anomaly with free massless Weyl fermions contains at least $2N-9$ of them if $N \equiv 2 \pmod 4$ and at least $2N-10$ if $N \equiv 0 \pmod 4$, while $\RR \le n+1 = N-3$. For $N = 6$ the bound is attained by the three composites of Dimopoulos, Raby and Susskind. The same bounds hold for the theory with a symmetric tensor (Remark~\ref{rem:BY}).
+    \item \textbf{When is the Dimopoulos--Raby--Susskind spectrum minimal? (Proposition~\ref{prop:sumrules}, Lemma~\ref{lem:residues}, Theorem~\ref{thm:DRSmin}).} Among the spectra of gauge-invariant composites that match the cubic and the gravitational anomaly of the faithful torus, theirs has the least number of fermions, $n(n+1)/2$, for $N \le 8$. For $N \ge 9$ it does not: at $N = 9$ eleven fermions suffice instead of fifteen, and for $N \equiv 1 \pmod 8$ there are spectra with $(n^2 + 12n + 3)/8$ fermions. A spectrum with fewer fermions than theirs always contains a composite of $\U(1)_X$ charge at least $5$ in absolute value.
+    \item \textbf{The Cartan torus of $\SU(n)$ (Theorem~\ref{thm:root}, Corollary~\ref{cor:suN}, Proposition~\ref{prop:sharp}).} For $c \equiv 2 \pmod 4$ the restriction of $c\sum_i x_i^3$ to the root lattice $A_{n-1}$ has $\RZ \ge 2(n-1)$. Hence, for $N \equiv 2 \pmod 4$, a phase that preserves only the Cartan torus of the $\SU(n)$ flavor symmetry needs at least $2N - 10$ massless fermions, while $\RR = n$. The congruence condition cannot be weakened to ``$N$ even'': for $N = 8$ four fermions suffice. For $N = 10$ the minimum over all weights lies between $10$ and $12$.
+\end{enumerate}
+None of the infrared phases proposed so far for these theories lies in the ranges excluded by items~4 and~6 (see Section~\ref{sec:suN}); we regard these results as a proof of principle that charge quantization alone can double the number of massless fermions required by anomaly matching.
+
+\section{'t~Hooft Anomaly Matching as an Integral Waring Problem}\label{sec:setup}
+
+Let $\Lambda \cong \Z^n$ be the cocharacter lattice of a compact $\U(1)^n$ global symmetry, and let $\Lambda^* = \Hom(\Lambda, \Z)$ be its lattice of charges. We write a cubic form on $\Lambda$ as
+\begin{equation}
+    \cA(x) = \sum_{i,j,k=1}^n \cA_{ijk}\, x_i x_j x_k
+\end{equation}
+with a symmetric coefficient tensor; thus the coefficients of $x_i^3$, of $x_i^2 x_j$ ($i \neq j$) and of $x_i x_j x_k$ ($i < j < k$) in the polynomial $\cA(x)$ are $\cA_{iii}$, $3\cA_{iij}$ and $6\cA_{ijk}$. We write $T$ for the associated symmetric trilinear form, $T(x, y, z) = \sum_{i,j,k} \cA_{ijk}\, x_i y_j z_k$, so that $T(x, x, x) = \cA(x)$.
+
+Suppose that the IR theory consists of $N_f$ free massless Weyl fermions. A right-handed Weyl fermion of charge $q$ is the same thing as a left-handed one of charge $-q$, so we may take all of them left-handed, with charges $q^{(1)}, \dots, q^{(N_f)} \in \Lambda^*$. Their perturbative anomalies are
+\begin{equation}\label{eq:matching}
+    \cA(x) = \sum_{a=1}^{N_f} \big(q^{(a)} \cdot x\big)^3, \qquad g = \sum_{a=1}^{N_f} q^{(a)} \in \Lambda^*,
+\end{equation}
+that is, $\cA_{ijk} = \sum_a q^{(a)}_i q^{(a)}_j q^{(a)}_k = \Tr(Q_i Q_j Q_k)$ is the cubic 't~Hooft anomaly and $g_i = \Tr(Q_i)$ is the mixed $\U(1)$--gravitational anomaly. In terms of the trilinear form,
+\begin{equation}\label{eq:Tsum}
+    T(x, y, z) = \sum_{a=1}^{N_f} \big(q^{(a)} \cdot x\big)\big(q^{(a)} \cdot y\big)\big(q^{(a)} \cdot z\big).
+\end{equation}
+Since $-(q \cdot x)^3 = ((-q) \cdot x)^3$, allowing chirality signs $\chi_a = \pm 1$ in front of the cubes would change nothing in what follows.
+
+\begin{definition}[Cube Lattice and Integral Waring Rank]\label{def:rank}
+The \emph{cube lattice} $\cC(\Lambda)$ is the subgroup of $\Z[x_1, \dots, x_n]$ generated by the cubes $\ell^3$ of the linear forms $\ell \in \Lambda^*$. For a cubic form $\cA$ on $\Lambda$, the \emph{integral Waring rank} $\RZ(\cA)$ is the least $M \ge 0$ for which there exist $q^{(1)}, \dots, q^{(M)} \in \Lambda^*$ with
+\begin{equation}
+    \cA(x) = \sum_{a=1}^{M} \big(q^{(a)} \cdot x\big)^3,
+\end{equation}
+and $\RZ(\cA) = \infty$ if there is no such $M$. Equivalently, $\RZ(\cA) \le M$ if and only if $\cA_{ijk} = \sum_{a=1}^{M} Q_{ai} Q_{aj} Q_{ak}$ for some integer matrix $Q \in \Z^{M \times n}$. For a pair $(\cA, g)$ with $g \in \Lambda^*$ we write $\RZ(\cA, g)$ for the least $M$ for which both equations in~\eqref{eq:matching} hold with $N_f = M$. The real and complex Waring ranks $\RR(\cA)$ and $\RC(\cA)$ are defined like $\RZ(\cA)$, with $q^{(a)} \in \Lambda^* \otimes \R$ and $q^{(a)} \in \Lambda^* \otimes \C$ respectively.
+\end{definition}
+
+These ranks are invariant under $\GL(\Lambda) \cong \GL(n, \Z)$, and along the RG flow because $\cA$ and $g$ are.
+
+\begin{lemma}[Domain of Definition]\label{lem:domain}
+Let $\cA$ be a cubic form with rational symmetric coefficient tensor. The following are equivalent:
+\begin{enumerate}
+    \item[\textup{(i)}] $\RZ(\cA) < \infty$;
+    \item[\textup{(ii)}] $\cA \in \cC(\Lambda)$;
+    \item[\textup{(iii)}] $\cA_{ijk} \in \Z$ for all $i, j, k$, and $\cA_{iij} \equiv \cA_{ijj} \pmod 2$ for all $i \neq j$.
+\end{enumerate}
+Moreover, for $g \in \Lambda^*$ one has $\RZ(\cA, g) < \infty$ if and only if \textup{(iii)} holds and $g_i \equiv \cA_{iii} \pmod 6$ for all $i$.
+\end{lemma}
+
+\begin{proof}
+(i)$\Leftrightarrow$(ii) because $-\ell^3 = (-\ell)^3$. (ii)$\Rightarrow$(iii): the coefficient tensor of $\ell^3$, $\ell = \sum_i q_i x_i$, is $q_i q_j q_k$, and $q_i^2 q_j - q_i q_j^2 = q_i q_j (q_i - q_j)$ is even; condition (iii) is preserved under sums and differences. (iii)$\Rightarrow$(ii): the forms satisfying (iii) are exactly the integer combinations of $x_i^3$, of $3x_i^2 x_j + 3 x_i x_j^2$ ($i < j$), of $6 x_i^2 x_j$ ($i \neq j$) and of $6 x_i x_j x_k$ ($i < j < k$), and
+\begin{align*}
+    3x_i^2 x_j + 3x_i x_j^2 &= (x_i + x_j)^3 - x_i^3 - x_j^3, \\
+    6x_i^2 x_j &= (x_i + x_j)^3 - (x_i - x_j)^3 - 2x_j^3, \\
+    6x_i x_j x_k &= (x_i + x_j + x_k)^3 - (x_i + x_j)^3 - (x_i + x_k)^3 - (x_j + x_k)^3 + x_i^3 + x_j^3 + x_k^3.
+\end{align*}
+For the last statement, necessity follows from $q^3 \equiv q \pmod 6$. Conversely, reading a subtracted cube $-\ell^3$ as a fermion of charge $-\ell$, the three displayed identities are realized by sets of charges with $g = 0$; the form $x_i^3$ is realized by one fermion with $g = e_i^*$; and eight fermions of charge $e_i^*$ together with one of charge $-2e_i^*$ have $\cA = 0$ and $g = 6e_i^*$.
+\end{proof}
+
+\begin{remark}[What Is Being Minimized]\label{rem:min}
+The minimal number of charged free massless Weyl fermions reproducing the cubic anomaly $\cA$ is $N_f^{\min}(\cA) = \RZ(\cA)$. Reproducing the full perturbative anomaly $(\cA, g)$ requires $\RZ(\cA, g) \ge \RZ(\cA)$ of them, and the inequality can be strict: $\RZ(0) = 0$, whereas for $n = 1$ one has $\RZ(0, 6) = 4$, attained by the charges $3, 4, 5, -6$ (by Euler's case of Fermat's last theorem three nonzero cubes never sum to zero, and two do so only for opposite charges, which gives $g = 0$). All lower bounds below are lower bounds for $\RZ(\cA)$ and therefore hold \emph{a fortiori} for $\RZ(\cA, g)$; the explicit spectra of Section~\ref{sec:suN} match $g$ as well. The natural continuum comparator is the real rank $\RR(\cA)$, the number of fermions that would be needed if the symmetry group were $\R^n$, so that charges need not be integral; one has $\RZ \ge \RR \ge \RC$.
+\end{remark}
+
+\paragraph{One-variable warm-up.}
+Even for $n = 1$, charge quantization produces a gap. Consider $\cA(x) = 4x^3$. Over $\R$, $4x^3 = (4^{1/3} x)^3$ gives $\RR(\cA) = 1$. Over $\Z$, every cube is congruent to $0$ or $\pm 1$ modulo $9$, so a sum of at most three cubes is congruent to $0, \pm 1, \pm 2$ or $\pm 3$, never to $4$. Thus $\RZ(4x^3) = 4$, attained by four fermions of unit charge. This fourfold gap is a one-variable phenomenon: by Proposition~\ref{prop:nonadd}, $\RZ(4x^3 + 4y^3) = 5$, not $8$.
+
+\begin{remark}[Context]\label{rem:context}
+For $n = 1$, $\RZ(cx^3)$ is the least number of integer cubes with sum $c$: the ``easier'' Waring problem for cubes~\cite{Wright1934}. Since $c^3 \equiv c \pmod 6$ and $6k = (k+1)^3 + (k-1)^3 - 2k^3$, one has $\RZ(cx^3) \le 5$ for every $c$; whether four cubes always suffice is a classical open problem. For $n = 2$ the problem goes back to Mordell~\cite{Mordell1936,Mordell1967}, who showed that a binary cubic form which is a sum of cubes of integral linear forms is a sum of at most eight such cubes; see~\cite{Reznick2013}, which also studies how the length of a binary form depends on the field of coefficients. The degree-two analogue of $\RZ$, the representation of integral quadratic forms by sums of squares of integral linear forms, is Mordell's ``new Waring problem''~\cite{Mordell1930,Ko1937,KimOh2005}, and a cubic analogue is mentioned in~\cite{KrasenskyYatsyna}. Over $\F_2$, minimal decompositions of symmetric tensors of order three govern $T$-count optimization in quantum circuit synthesis~\cite{Amy2019,Heyfron2018}. Ordinary (non-symmetric) tensor rank over $\Z$ is undecidable~\cite{Shitov2016}; we do not know whether $\RZ$ is computable in general. For $n = 1$ the congruence $g \equiv \cA_{111} \pmod 6$ of Lemma~\ref{lem:domain} is the familiar integrality of the anomaly polynomial of charged Weyl fermions on spin manifolds, whose two integer invariants are $\sum_a q_a$ and $\sum_a (q_a^3 - q_a)/6$; see e.g.~\cite{PutrovWang2023}.
+\end{remark}
+
+\section{The \texorpdfstring{$2$}{2}-Adic Obstruction}\label{sec:2adic}
+
+To obtain a gap that grows with $n$, we combine the Gram matrix of the charge matrix over $\F_2$ with a $2$-adic lifting argument.
+
+Let $\cA \in \cC(\Lambda)$, with trilinear form $T$. Given a decomposition $\cA = \sum_{a=1}^{M} (q^{(a)} \cdot x)^3$ with $q^{(a)} \in \Lambda^*$, let
+\begin{equation}
+    \Qb \colon \Lambda / 2\Lambda \longrightarrow \F_2^{M}, \qquad \bar{x} \longmapsto \big(q^{(a)} \cdot x \bmod 2\big)_{a = 1, \dots, M},
+\end{equation}
+be its mod-$2$ charge map, and let $S = \{a : q^{(a)} \notin 2\Lambda^*\}$ be the set of fermions with at least one odd charge. By~\eqref{eq:Tsum} and $m^2 \equiv m \pmod 2$,
+\begin{equation}\label{eq:gram}
+    T(x, x, y) \equiv \sum_{a=1}^{M} \big(q^{(a)} \cdot x\big)\big(q^{(a)} \cdot y\big) = (\Qb \bar{x}) \cdot (\Qb \bar{y}) \pmod 2 .
+\end{equation}
+Hence $\beta_{\cA}(\bar{x}, \bar{y}) = T(x, x, y) \bmod 2$ is a symmetric bilinear form on $\Lambda / 2\Lambda$ that depends only on $\cA$; its matrix in a basis of $\Lambda$ is $(\cA_{iij} \bmod 2)$, and $\Qb^{\mathsf T} \Qb$ is its Gram matrix for \emph{every} decomposition of $\cA$. We write $\rho_2(\cA)$ for the rank of $\beta_{\cA}$, and we call $\cA$ \emph{even} if $\rho_2(\cA) = 0$, that is, if $\cA_{iii}$ and $\cA_{iij}$ are even for all $i \neq j$; equivalently, if all coefficients of the polynomial $\cA(x)$ are even.
+
+\begin{lemma}[Gram Bound]\label{lem:so}
+For every decomposition of $\cA \in \cC(\Lambda)$,
+\begin{equation}
+    M \ge |S| \ge 2 \rank_{\F_2} \Qb - \rho_2(\cA).
+\end{equation}
+In particular, if $\cA$ is even, then $\Qb^{\mathsf T} \Qb = 0$ and $M \ge |S| \ge 2 \rank_{\F_2} \Qb$.
+\end{lemma}
+
+\begin{proof}
+Let $C \subseteq \F_2^{M}$ be the image of $\Qb$, let $r = \dim C = \rank \Qb$, and let $R = C \cap C^{\perp}$, where $\perp$ refers to the standard bilinear form on $\F_2^{M}$. By~\eqref{eq:gram}, $\beta_{\cA}$ is the pull-back of the standard form on $C$ under the surjection $\Qb \colon \Lambda / 2\Lambda \to C$. Therefore the standard form restricted to $C$ has rank $\rho_2(\cA)$, and its radical $R$ has dimension $r - \rho_2(\cA)$. Since $R \subseteq C^{\perp}$, we have $C \subseteq R^{\perp}$, hence $r \le M - \dim R = M - r + \rho_2(\cA)$. The rows of $\Qb$ outside $S$ vanish, so the same argument applies with $M$ replaced by $|S|$.
+\end{proof}
+
+\begin{theorem}[$2$-Adic Rank Bound]\label{thm:2adic}
+Let $\cA \in \cC(\Lambda)$. Call a subspace $V \subseteq \Lambda / 2\Lambda$ \emph{null} for $\cA$ if every $w \in \Lambda$ whose class modulo $2\Lambda$ lies in $V$ satisfies
+\begin{equation}\label{eq:null}
+    T(w, u, v) \equiv 0 \pmod 2, \qquad T(w, w, u) \equiv 0 \pmod 4, \qquad \cA(w) \equiv 0 \pmod 8
+\end{equation}
+for all $u, v \in \Lambda$, and let $\kappa_2(\cA)$ be the largest dimension of a null subspace. Then
+\begin{equation}
+    \RZ(\cA) \ge 2\,\big(n - \kappa_2(\cA)\big) - \rho_2(\cA).
+\end{equation}
+More precisely, for every decomposition of $\cA$ the kernel of $\Qb$ is a null subspace, and the number of fermions with at least one odd charge satisfies $|S| \ge 2\,(n - \dim \ker \Qb) - \rho_2(\cA)$.
+\end{theorem}
+
+\begin{proof}
+The subspace $\{0\}$ is null, because $T(2w', u, v)$, $T(2w', 2w', u)$ and $\cA(2w')$ are divisible by $2$, $4$ and $8$ respectively; so $\kappa_2(\cA)$ is well defined. Let $\cA = \sum_{a=1}^{M} (q^{(a)} \cdot x)^3$. If the class of $w$ lies in $\ker \Qb$, then every $q^{(a)} \cdot w$ is even, so by~\eqref{eq:Tsum} $T(w, u, v)$ is even, $T(w, w, u)$ is divisible by $4$, and $\cA(w) = T(w, w, w)$ is divisible by $8$. Thus $\ker \Qb$ is null, $\dim \ker \Qb \le \kappa_2(\cA)$, and $\rank \Qb = n - \dim \ker \Qb \ge n - \kappa_2(\cA)$. Lemma~\ref{lem:so} gives the claim.
+\end{proof}
+
+\begin{remark}\label{rem:kappa}
+(a) \emph{Computability, and the role of the tensor.} The first two conditions in~\eqref{eq:null} depend only on the class of $w$ modulo $2\Lambda$, and when they hold so does the third, because
+\begin{equation}\label{eq:shift}
+    \cA(w + 2u) = \cA(w) + 6\,T(w, w, u) + 12\,T(w, u, u) + 8\,\cA(u).
+\end{equation}
+Hence $\kappa_2(\cA)$ is a finite computation with the tensor $\cA_{ijk}$ modulo $8$. The same identity shows that the congruences $\cA(w) \equiv 0 \pmod 8$ for all $w$ in a class imply only $T(w, w, u) \equiv 2\,T(w, u, u) \pmod 4$. They do not imply the first condition in~\eqref{eq:null}: the anomaly \emph{tensor} carries more $2$-adic information than the values of the anomaly polynomial, and this is essential in Section~\ref{sec:suN} (see Remark~\ref{rem:balanced}).
+
+(b) \emph{Equality.} If $\cA$ is even and $\RZ(\cA) = 2\,(n - \kappa_2(\cA))$, then in a minimal decomposition every fermion has an odd charge and the column space of $\Qb$ is a self-dual binary code of length $M$.
+
+(c) \emph{$2$-adic integers.} The proof uses only congruences modulo $8$; the bound therefore holds verbatim for decompositions over the ring $\Z_2$ of $2$-adic integers. Conversely, cubing is a bijection of the group of units of $\Z_2$, so every $d \in \Z_2$ is a sum of at most two cubes in $\Z_2$ ($d$ itself is a cube if $d$ is odd, and $d = 1 + (d - 1)$ if $d$ is even). Thus every diagonal form $\sum_{i \le n} d_i x_i^3$ is a sum of at most $2n$ cubes over $\Z_2$, and no argument that remains valid over $\Z_2$ can prove $\RZ > 2n$ for a diagonal form. That $\RZ$ itself can exceed $2n$ for such forms is shown by Proposition~\ref{prop:nonadd}.
+
+(d) \emph{Superlattices.} If $\ker \Qb \neq 0$ for some decomposition, then all its charges lie in a proper sublattice of $\Lambda^*$, the dual of a lattice $\Lambda' \supsetneq \Lambda$, and the theorem can be applied again to $\cA$ on $\Lambda'$. This is used in the proof of Theorem~\ref{thm:root}.
+\end{remark}
+
+\begin{corollary}[Diagonal Forms]\label{cor:diag}
+Let $c_1, \dots, c_n$ be integers with $c_i \equiv 2 \pmod 4$, and let $\cA = \sum_{i=1}^{n} c_i x_i^3$. Then $\kappa_2(\cA) = 0$ and
+\begin{equation}
+    \RZ(\cA) \ge 2n = 2\,\RR(\cA).
+\end{equation}
+If every $c_i$ is a sum of two integer cubes, then $\RZ(\cA) = 2n$. In particular $\RZ\big(2\sum_{i=1}^{n} x_i^3\big) = 2n$ for all $n \ge 1$.
+\end{corollary}
+
+\begin{proof}
+$\cA$ is even and lies in $\cC(\Lambda)$. Let $\bar{v} \in \F_2^n$ be nonzero with support $I$, and for signs $\varepsilon_i = \pm 1$ ($i \in I$) put $w = \sum_{i \in I} \varepsilon_i e_i$. Then $w \equiv \bar{v} \pmod 2$ and $\cA(w) = 2\sum_{i \in I} d_i \varepsilon_i$ with $d_i = c_i / 2$ odd. Changing one sign $\varepsilon_j$ changes $\sum_{i \in I} d_i \varepsilon_i$ by $2d_j \equiv 2 \pmod 4$, so for a suitable choice of signs $\sum_{i \in I} d_i \varepsilon_i \not\equiv 0 \pmod 4$, that is, $\cA(w) \not\equiv 0 \pmod 8$. Hence no nonzero class lies in a null subspace, $\kappa_2(\cA) = 0$, and Theorem~\ref{thm:2adic} gives $\RZ(\cA) \ge 2n$. Over $\R$, $\cA = \sum_i (c_i^{1/3} x_i)^3$, and the $n$ partial derivatives of $\cA$ are linearly independent, so $\RR(\cA) = \RC(\cA) = n$. If $c_i = s_i^3 + t_i^3$, then $\cA = \sum_i \big((s_i x_i)^3 + (t_i x_i)^3\big)$ has $2n$ terms.
+\end{proof}
+
+\begin{proposition}[Failure of Additivity]\label{prop:nonadd}
+One has the identities
+\begin{align}
+    3x^3 + 3y^3 &= 2(x+y)^3 + (x+2y)^3 + (2x+y)^3 - (2x+2y)^3, \label{eq:I3} \\
+    4x^3 + 4y^3 &= x^3 + (x+y)^3 + (7x-5y)^3 - (6x-4y)^3 - (5x-4y)^3, \label{eq:I4} \\
+    10x^3 + 10y^3 &= (4x+5y)^3 + (7x+6y)^3 + (11x+10y)^3 - (12x+11y)^3, \label{eq:I10}
+\end{align}
+and
+\begin{equation*}
+    \RZ(3x^3 + 3y^3) = 5 < 3 + 3, \qquad \RZ(4x^3 + 4y^3) = 5 < 4 + 4, \qquad \RZ(10x^3 + 10y^3) = 4 < 3 + 3,
+\end{equation*}
+where the sums on the right are $\RZ(cx^3) + \RZ(cy^3)$ for $c = 3, 4, 10$.
+\end{proposition}
+
+\begin{proof}
+The identities are checked by expansion; they have $5$, $5$ and $4$ terms. Every integer cube is congruent to $0$ or $\pm 1$ modulo $9$ and modulo $7$. For $m \in \Z$ let $r(m) \in \{0, 1, -1\}$ be the representative of $m$ modulo $3$, so that $m^3 \equiv r(m) \pmod 9$.
+
+\emph{One variable.} A sum of at most two cubes is $\equiv 0, \pm 1, \pm 2$ modulo $9$ and modulo $7$, and a sum of at most three cubes is $\equiv 0, \pm 1, \pm 2, \pm 3$ modulo $9$. Since $3 \not\equiv 0, \pm 1, \pm 2 \pmod 9$, $4 \not\equiv 0, \pm 1, \pm 2, \pm 3 \pmod 9$ and $10 \equiv 3 \not\equiv 0, \pm 1, \pm 2 \pmod 7$, the representations $3 = 1+1+1$, $4 = 1+1+1+1$ and $10 = 8+1+1$ are shortest: $\RZ(3x^3) = 3$, $\RZ(4x^3) = 4$, $\RZ(10x^3) = 3$.
+
+\emph{The form $10x^3 + 10y^3$.} Since $10 \equiv 2 \pmod 4$, Corollary~\ref{cor:diag} gives $\RZ(10x^3 + 10y^3) \ge 4$.
+
+\emph{The forms $c(x^3 + y^3)$, $c \in \{3, 4\}$.} Suppose that $c(x^3 + y^3) = \sum_{i=1}^{4} \ell_i^3$ with $\ell_i = a_i x + b_i y$, where some of the $\ell_i$ may be zero. Evaluating at $(1, 0)$ gives $\sum_i r(a_i) \equiv c \pmod 9$; as $\big|\sum_i r(a_i)\big| \le 4$, this forces $\sum_i r(a_i) = c$, and likewise $\sum_i r(b_i) = c$.
+
+If $c = 4$, then $r(a_i) = r(b_i) = 1$ for all $i$, hence $r(a_i + b_i) = -1$, and evaluating at $(1, 1)$ gives $8 \equiv -4 \pmod 9$, which is absurd.
+
+If $c = 3$, exactly one of the $a_i$ and exactly one of the $b_i$ is divisible by $3$, the others being $\equiv 1 \pmod 3$. If the two exceptional indices were different, evaluating at $(1, 1)$ would give $6 \equiv (-1) + (-1) + 1 + 1 = 0 \pmod 9$. So we may assume $a_i \equiv b_i \equiv 1 \pmod 3$ for $i \le 3$ and $a_4 \equiv b_4 \equiv 0 \pmod 3$. Polarizing the identity $3(x^3 + y^3) = \sum_i \ell_i^3$ gives
+\begin{equation}
+    \sum_{i=1}^{4} \ell_i(u)\, \ell_i(v)\, \ell_i(w) = 3\,(u_1 v_1 w_1 + u_2 v_2 w_2) \qquad \text{for all } u, v, w \in \Z^2.
+\end{equation}
+Take $u = (1, 0)$, $v = (b_2, -a_2)$ and $w = (b_3, -a_3)$, so that $\ell_2(v) = \ell_3(w) = 0$. With $D_{ij} = a_i b_j - a_j b_i$ this reads
+\begin{equation}
+    a_1 D_{12} D_{13} + a_4 D_{42} D_{43} = 3\, b_2 b_3.
+\end{equation}
+All four determinants on the left are divisible by $3$, so the left-hand side is divisible by $9$, whereas $3 b_2 b_3 \equiv 3 \pmod 9$: a contradiction. Hence neither $3(x^3 + y^3)$ nor $4(x^3 + y^3)$ is a sum of four or fewer cubes.
+\end{proof}
+
+\begin{proposition}[A Binary Form with $\RZ = 2\RR = 3\RC$]\label{prop:binary}
+The form $\cB(x, y) = 2x^3 - 6xy^2$ satisfies
+\begin{equation*}
+    \RC(\cB) = 2, \qquad \RR(\cB) = 3, \qquad \RZ(\cB) = 6,
+\end{equation*}
+whereas Theorem~\ref{thm:2adic} gives only $\RZ(\cB) \ge 4$.
+\end{proposition}
+
+\begin{proof}
+\emph{Complex and real rank.} $\cB = (x + iy)^3 + (x - iy)^3$, and $\cB = 2x\,(x - \sqrt{3}\,y)(x + \sqrt{3}\,y)$ is not a cube, so $\RC(\cB) = 2$. The identity
+\begin{equation}\label{eq:B6}
+    \cB = 4x^3 - (x + y)^3 - (x - y)^3
+\end{equation}
+gives $\RR(\cB) \le 3$. If $\cB = \ell_1^3 + \ell_2^3$ with real linear forms, then $\ell_1$ and $\ell_2$ are linearly independent and $\cB = (\ell_1 + \ell_2)(\ell_1^2 - \ell_1 \ell_2 + \ell_2^2)$ has only one real linear factor up to scalars, whereas $\cB$ has three. Hence $\RR(\cB) = 3$.
+
+\emph{The $2$-adic bound.} $\cB$ is even and lies in $\cC(\Z^2)$. The three nonzero classes of $\Z^2 / 2\Z^2$ are represented by $(1, 0)$, $(2, 1)$ and $(1, 1)$, where $\cB$ takes the values $2$, $4$ and $-4$; so $\kappa_2(\cB) = 0$ and Theorem~\ref{thm:2adic} gives $\RZ(\cB) \ge 4$.
+
+\emph{Integral rank.} By~\eqref{eq:B6}, $\cB$ is a sum of six cubes of integral linear forms. Suppose that $\cB = \sum_{i=1}^{5} \ell_i^3$ with $\ell_i = a_i x + b_i y$, where some of the $\ell_i$ may be zero, and put $(r_i, r_i^{+}, r_i^{-}) = \big(r(a_i), r(a_i + b_i), r(a_i - b_i)\big)$ with $r$ as in the proof of Proposition~\ref{prop:nonadd}. Evaluating at $(1, 0)$, $(1, 1)$ and $(1, -1)$ gives
+\begin{equation*}
+    \sum_i r_i \equiv 2, \qquad \sum_i r_i^{+} \equiv \sum_i r_i^{-} \equiv -4 \pmod 9,
+\end{equation*}
+and since these sums have absolute value at most $5$, we get $\sum_i r_i = 2$ and $\sum_i r_i^{\pm} \in \{-4, 5\}$. If $3 \mid b_i$, then $r_i = r_i^{+} = r_i^{-}$; otherwise $a_i$, $a_i + b_i$, $a_i - b_i$ are pairwise incongruent modulo $3$, so that $\{r_i, r_i^{+}, r_i^{-}\} = \{0, 1, -1\}$.
+
+Suppose $\sum_i r_i^{+} = 5$. Then $r_i^{+} = 1$ for all $i$, and each triple $(r_i, r_i^{+}, r_i^{-})$ is $(1, 1, 1)$, $(-1, 1, 0)$ or $(0, 1, -1)$, say with multiplicities $k_1, k_2, k_3$. Then $k_1 + k_2 + k_3 = 5$, $k_1 - k_2 = \sum_i r_i = 2$ and $k_1 - k_3 = \sum_i r_i^{-} \in \{-4, 5\}$. This is impossible, because $k_1 - k_3 = 5$ forces $(k_1, k_2, k_3) = (5, 0, 0)$ and $k_1 - k_3 = -4$ forces $(k_1, k_2, k_3) = (0, 1, 4)$, so that $k_1 - k_2 \in \{5, -1\}$. The case $\sum_i r_i^{-} = 5$ is symmetric.
+
+Suppose $\sum_i r_i^{+} = \sum_i r_i^{-} = -4$. Every triple has $r_i^{+} + r_i^{-} \ge -1$ except $(-1, -1, -1)$, for which it is $-2$; as $\sum_i (r_i^{+} + r_i^{-}) = -8$, at least three of the five triples equal $(-1, -1, -1)$. Then $\sum_i r_i \le -3 + 2 < 2$, a contradiction. Hence $\RZ(\cB) = 6$.
+\end{proof}
+
+Over the $2$-adic integers the rank of $\cB$ is exactly $4$, in accordance with Remark~\ref{rem:kappa}(c): $\cB = x^3 + (\theta x)^3 - (x + y)^3 - (x - y)^3$ with $\theta \in \Z_2$, $\theta^3 = 3$. The lower bound $6$ is thus a $3$-adic effect.
+
+A computer search over all forms $a_i x + b_i y$ with $|a_i|, |b_i| \le 12$ independently confirms that $3(x^3 + y^3)$ and $4(x^3 + y^3)$ have no representation by four or fewer cubes in that range; a search with $|a_i|, |b_i| \le 9$ confirms that $\cB$ has none by five or fewer.
+
+\begin{remark}[Consequences]\label{rem:nonadd}
+(a) Over $\C$, the Waring rank of a sum $F + G$ of forms in disjoint sets of variables equals $\RC(F) + \RC(G)$ whenever one of them is a power of a linear form~\cite{Carlini2015}; this is a proven case of the symmetric version of Strassen's additivity conjecture (see also~\cite{Teitler2015}). Proposition~\ref{prop:nonadd} shows that the integral analogue fails already for $cx^3 + cy^3$. Corollary~\ref{cor:diag} is therefore a genuine additivity theorem and not an instance of a general principle. Moreover,~\eqref{eq:I10} shows that the bound $2n$ of Corollary~\ref{cor:diag} can be attained by a non-diagonal decomposition when the $c_i$ are not sums of two cubes: the column space of its mod-$2$ charge matrix is the self-dual code $\{0000, 0110, 1001, 1111\}$, in accordance with Remark~\ref{rem:kappa}(b).
+
+(b) The one-variable gaps $\RZ(3x^3) = 3\,\RR$ and $\RZ(4x^3) = 4\,\RR$ do not propagate to many variables: Proposition~\ref{prop:nonadd} gives $\RZ\big(c\sum_{i=1}^{n} x_i^3\big) \le 5n/2$ for $c \in \{3, 4\}$ and even $n$. Moreover, the congruence argument used for $n = 1$ loses its force: since $3(\sum_i x_i)^3 - 3\sum_i x_i^3 \in 9\,\Z[x]$,
+\begin{equation}
+    4\sum_i x_i^3 \equiv \sum_i x_i^3 + 3\Big(\sum_i x_i\Big)^{3}, \qquad 3\sum_i x_i^3 \equiv 3\Big(\sum_i x_i\Big)^{3} \pmod 9,
+\end{equation}
+so modulo $9$ these forms take the same values as a sum of $n + 3$, respectively $3$, cubes. (For $c = 3$ the proof of Proposition~\ref{prop:nonadd} had to use the exact vanishing of the mixed coefficients.) We do not know the growth of $\RZ\big(c\sum_{i \le n} x_i^3\big)$ for $c = 3, 4$, nor whether any family of forms satisfies $\RZ \ge \gamma\,\RR$ with a constant $\gamma > 2$ as $n \to \infty$.
+
+(c) The mod-$3$ analogue of Lemma~\ref{lem:so} is weaker. If $\cA = \sum_{a=1}^{M} (q^{(a)} \cdot x)^3$ has $\cA_{iii} \equiv \cA_{iij} \equiv 0 \pmod 3$ for all $i \neq j$, as for $\cA = 3\sum_i x_i^3$, then $\sum_a \big(q^{(a)}_i\big)^2 q^{(a)}_j \equiv 0 \pmod 3$ for all $i, j$, that is, $(Q^{\odot 2})^{\mathsf T} Q = 0$ over $\F_3$, where $Q^{\odot 2}$ is the entrywise square of the charge matrix. Hence $M \ge \rank_{\F_3} Q + \rank_{\F_3} Q^{\odot 2}$. The right-hand side is at most $2n$ and can be far from $M$: for the decomposition~\eqref{eq:I3} it equals $2 + 1 = 3$, while $M = 5$.
+\end{remark}
+
+\section{Application to Chiral \texorpdfstring{$\SU(N)$}{SU(N)} Gauge Theories}\label{sec:suN}
+
+We now apply the $2$-adic method to a classic $3+1$D non-supersymmetric chiral gauge theory whose IR phase remains under debate~\cite{Dimopoulos1980,Bolognesi2020,Bolognesi2021,Csaki2021,Smith2022}: $\SU(N)$, $N \ge 5$, with one antisymmetric tensor $A$ in the $\mathbf{\frac{N(N-1)}{2}}$ representation and $n = N - 4$ antifundamentals $\bar{F}_i$ in the $\bar{\mathbf{N}}$ representation. Its anomaly-free continuous flavor symmetry is $\SU(n) \times \U(1)_X$, up to a discrete quotient that will be important.
+
+\subsection{The Faithful Torus}\label{sec:torus}
+
+The phases of $A$ and of the $\bar{F}_i$ form a torus $\U(1)^{n+1}$. A local operator that contains, net of conjugates, $r$ factors of $A$ and $s_i$ factors of $\bar{F}_i$ has charge $(r; s) \in \Z^{n+1}$ under it. Two facts restrict and identify these charges. First, $A$ and $\bar{F}$ have $\SU(N)$ $N$-ality $2$ and $-1$, so the operator can be gauge invariant only if
+\begin{equation}\label{eq:nality}
+    2r - \sum_{i=1}^{n} s_i = N \ell \qquad \text{for some } \ell \in \Z .
+\end{equation}
+Second, an $\SU(N)$ instanton has $N - 2$ zero modes of $A$ and one of each $\bar{F}_i$, so only the subgroup of $\U(1)^{n+1}$ under which $\nu = (N-2; 1, \dots, 1)$ is neutral is a symmetry, and charges are meaningful modulo $\Z \nu$. Since $\nu$ has $\ell = 1$, every class of charges satisfying~\eqref{eq:nality} has a unique representative with $\ell = 0$, and we obtain integers
+\begin{equation}\label{eq:tm}
+    t = r - (N-2)\,\ell, \qquad m_i = s_i - \ell, \qquad \text{with} \quad \sum_{i=1}^{n} m_i = 2t .
+\end{equation}
+These are the charges under the torus that acts faithfully on gauge-invariant operators. Its charge lattice and its cocharacter lattice are
+\begin{equation}
+    \Lambda^* = D_n = \Big\{m \in \Z^n : \sum_i m_i \equiv 0 \pmod 2\Big\}, \qquad \Lambda = D_n^* = \Z^n + \Z\, b, \quad b = \tfrac12 (1, \dots, 1)
+\end{equation}
+(the composites $A \bar{F}_i \bar{F}_j$ of~\cite{Dimopoulos1980}, with $m = e_i + e_j$, already generate $D_n$), and $\alpha \in \Lambda \otimes \R$ acts on an operator of charge $m$ by the phase $e^{2\pi i\, m \cdot \alpha}$. In terms of the elementary fields, $m \cdot \alpha = r\,\theta_A + \sum_i s_i \theta_i$ with
+\begin{equation}\label{eq:thetas}
+    \theta_A = -\frac{2}{N}\, p_1(\alpha), \qquad \theta_i = \alpha_i + \frac{1}{N}\, p_1(\alpha), \qquad p_k(\alpha) = \sum_{j=1}^{n} \alpha_j^k,
+\end{equation}
+as one checks using~\eqref{eq:nality}. The hyperplane $p_1(\alpha) = 0$ is the Cartan torus of $\SU(n)$, on which $A$ is neutral; the cocharacter $b$ generates the factor $\U(1)_X$, normalized so that the charges $m \cdot b = t$ of gauge-invariant operators are integers. We refer to~\cite{Smith2022} for a detailed discussion of the global form of the symmetry group of this theory.
+
+\begin{lemma}[Faithful Torus]\label{lem:faithful}
+\begin{enumerate}
+    \item[\textup{(a)}] A gauge-invariant local operator of charge $m \in D_n$ is fermionic if and only if its $X$-charge $t = \tfrac12 \sum_i m_i$ is odd.
+    \item[\textup{(b)}] On $\Lambda$, the cubic and mixed gravitational anomalies of the UV theory are
+    \begin{equation}\label{eq:AUVfull}
+        \AUV(\alpha) = N\, p_3(\alpha) + 3\, p_1(\alpha)\, p_2(\alpha), \qquad g_{\mathrm{UV}} = (n+1)\,(1, \dots, 1).
+    \end{equation}
+    \item[\textup{(c)}] The composites $B_{ij} = A \bar{F}_i \bar{F}_j$, $1 \le i \le j \le n$, of~\cite{Dimopoulos1980} have charges $e_i + e_j$ and $X$-charge $1$, and they match both anomalies in~\eqref{eq:AUVfull}. In particular $\AUV \in \cC(\Lambda)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By~\eqref{eq:nality} and~\eqref{eq:tm}, the number of fermion fields in the operator is $r + \sum_i s_i = 3r - N\ell \equiv r - N\ell \equiv t \pmod 2$.
+
+(b) By~\eqref{eq:thetas}, writing $p_k = p_k(\alpha)$,
+\begin{equation}\label{eq:UVcubes}
+    \AUV(\alpha) = \tfrac{N(N-1)}{2} \big({-\tfrac{2}{N}}\, p_1\big)^{3} + N \sum_{i=1}^{n} \big(\alpha_i + \tfrac{1}{N}\, p_1\big)^{3} = N p_3 + 3 p_1 p_2 + \tfrac{-4(N-1) + 3N + n}{N^2}\, p_1^3,
+\end{equation}
+and the last coefficient vanishes because $n = N - 4$. Likewise $g_{\mathrm{UV}} \cdot \alpha = -(N-1)\, p_1 + N p_1 + n\, p_1 = (n+1)\, p_1$.
+
+(c) $B_{ij}$ has $(r; s) = (1; e_i + e_j)$ and $\ell = 0$. Moreover $\sum_{i \le j} (\alpha_i + \alpha_j)^3 = 8 p_3 + (n-1)\, p_3 + 3\,(p_1 p_2 - p_3) = (n+4)\, p_3 + 3 p_1 p_2$ and $\sum_{i \le j} (e_i + e_j) = (n+1)\,(1, \dots, 1)$.
+\end{proof}
+
+By part~(a), fermion parity is not an independent symmetry: it is the element $b/2$ of $\U(1)_X$, and every massless composite fermion has odd $X$-charge.
+
+\subsection{The Bound on the Faithful Torus}\label{sec:faithfulbound}
+
+\begin{theorem}[Faithful Torus]\label{thm:faithful}
+Let $N \ge 6$ be even, $n = N - 4$, and regard $\AUV$ of~\eqref{eq:AUVfull} as a cubic form on $\Lambda = D_n^*$. Then $\kappa_2(\AUV) = 0$, and $\rho_2(\AUV) = 1$ if $N \equiv 2 \pmod 4$ while $\rho_2(\AUV) = 2$ if $N \equiv 0 \pmod 4$. Consequently
+\begin{equation}
+    \RZ(\AUV) \ge \begin{cases} 2n - 1 = 2N - 9, & N \equiv 2 \pmod 4, \\ 2n - 2 = 2N - 10, & N \equiv 0 \pmod 4, \end{cases}
+\end{equation}
+whereas $n \le \RC(\AUV) \le \RR(\AUV) \le n + 1 = N - 3$. For $N = 6$, $\RZ(\AUV) = 3$.
+\end{theorem}
+
+\begin{proof}
+The trilinear form of $\AUV$ is
+\begin{equation}
+    T(x, y, z) = N \sum_i x_i y_i z_i + p_1(x)\,(y \cdot z) + p_1(y)\,(x \cdot z) + p_1(z)\,(x \cdot y).
+\end{equation}
+Take the basis $u_i = e_i$ ($i < n$), $u_n = b$ of $\Lambda$ and put $\tau_{ijk} = T(u_i, u_j, u_k)$. For pairwise distinct $i, j, k < n$ one finds
+\begin{equation}\label{eq:tau}
+    \tau_{ijk} = 0, \;\; \tau_{iij} = 1, \;\; \tau_{iii} = N + 3, \;\; \tau_{ijn} = 1, \;\; \tau_{iin} = N - 1, \;\; \tau_{inn} = N - 3, \;\; \tau_{nnn} = \tfrac12 n(n+1).
+\end{equation}
+Since $N$ is even, modulo $2$ all of these are $1$, except that $\tau_{ijk} = 0$ for pairwise distinct $i, j, k < n$, and that $\tau_{nnn}$ is odd for $N \equiv 2 \pmod 4$ and even for $N \equiv 0 \pmod 4$.
+
+\emph{The invariant $\rho_2$.} The matrix $(\tau_{iij} \bmod 2)_{i,j}$ of $\beta_{\AUV}$ is the all-ones matrix if $N \equiv 2 \pmod 4$, of rank $1$; if $N \equiv 0 \pmod 4$ its entry $(n, n)$ is $0$ instead, and the rank is $2$.
+
+\emph{The invariant $\kappa_2$.} Let $w = \sum_i v_i u_i$ with $v \in \Z^n$ satisfy the first condition in~\eqref{eq:null}, and let $\bar{v}$ be the reduction of $v$ modulo $2$. Taking $u = v = u_1$ gives $\sum_{i=1}^{n} \bar{v}_i = 0$, because $\tau_{i11}$ is odd for all $i$. Taking $u = u_j$, $v = u_k$ with $j \neq k$, $j, k < n$, gives $\bar{v}_j + \bar{v}_k + \bar{v}_n = 0$, because $\tau_{ijk}$ is odd for $i \in \{j, k, n\}$ and even otherwise. If $n \ge 4$, adding the last relation for the three pairs in $\{1, 2, 3\}$ gives $\bar{v}_n = 0$; then $\bar{v}_1 = \dots = \bar{v}_{n-1}$, and since $n - 1$ is odd the first relation gives $\bar{v} = 0$. If $n = 2$, the first relation leaves $\bar{v} = (1, 1)$, represented by $w = u_1 + u_2 = \big(\tfrac32, \tfrac12\big)$, and $\AUV(w) = 36 \equiv 4 \pmod 8$. In both cases no nonzero class is null, so $\kappa_2(\AUV) = 0$, and Theorem~\ref{thm:2adic} gives the bounds on $\RZ(\AUV)$.
+
+\emph{Real and complex rank.} The first expression in~\eqref{eq:UVcubes} displays $\AUV$ as a sum of $n + 1$ cubes of real linear forms. Conversely, $\sum_j \partial \AUV / \partial \alpha_j = 6\,\big((N-2)\, p_2 + p_1^2\big)$ is a nondegenerate quadratic form, whereas every directional derivative of a sum of $k$ cubes of linear forms is a quadratic form of rank at most $k$; hence $\RC(\AUV) \ge n$.
+
+\emph{The case $N = 6$.} The three composites of Lemma~\ref{lem:faithful}(c) attain the bound $2n - 1 = 3$.
+\end{proof}
+
+\begin{corollary}[Chiral $\SU(N)$ on the Faithful Torus]\label{cor:faithful}
+Let $N \ge 6$ be even. Suppose that the IR limit of the $\SU(N)$ gauge theory with $A + (N-4)\bar{F}$ consists of free massless fields, preserves the maximal torus of the flavor symmetry, and matches $\AUV$ by massless Weyl fermions created by gauge-invariant operators. Then their number satisfies
+\begin{equation}
+    N_f^{\mathrm{IR}} \ge 2N - 9 \quad \text{if } N \equiv 2 \pmod 4, \qquad N_f^{\mathrm{IR}} \ge 2N - 10 \quad \text{if } N \equiv 0 \pmod 4 .
+\end{equation}
+For $N = 6$ the bound $N_f^{\mathrm{IR}} \ge 3$ is attained by the spectrum of~\cite{Dimopoulos1980}.
+\end{corollary}
+
+\begin{proof}
+The charges of such fermions lie in $\Lambda^* = D_n$; apply Theorem~\ref{thm:faithful}.
+\end{proof}
+
+For $N = 6$, a computer search over all charges with $|m_i| \le 12$ finds no three-fermion solution other than that of~\cite{Dimopoulos1980}.
+
+The bound of Theorem~\ref{thm:faithful} holds for all charges in $D_n$. For massless composite fermions, Lemma~\ref{lem:faithful}(a) and the gravitational anomaly give further information.
+
+\begin{proposition}[$X$-Charge Sum Rules]\label{prop:sumrules}
+Let $N \ge 5$, and suppose that both anomalies in~\eqref{eq:AUVfull} are matched by left-handed Weyl fermions with charges $m^{(a)} \in D_n$ and odd $X$-charges $t_a = \tfrac12 \sum_i m^{(a)}_i$, $a = 1, \dots, N_f$. Then
+\begin{equation}\label{eq:sumrules}
+\begin{gathered}
+    \sum_a t_a = \sum_a t_a^3 = \frac{n(n+1)}{2}, \qquad \sum_a t_a^2\, m^{(a)} = (n+1)\,(1, \dots, 1), \\
+    \sum_a t_a\, \big(m^{(a)} \cdot \alpha\big)^2 = (N-2)\, p_2(\alpha) + p_1(\alpha)^2 .
+\end{gathered}
+\end{equation}
+Consequently:
+\begin{enumerate}
+    \item[\textup{(i)}] $N_f \equiv n(n+1)/2 \pmod 2$;
+    \item[\textup{(ii)}] at least $n$ of the fermions have $t_a > 0$;
+    \item[\textup{(iii)}] if $|t_a| \le 3$ for all $a$, then $N_f \ge n(n+1)/2$.
+\end{enumerate}
+In particular, a spectrum with fewer than $n(n+1)/2$ fermions, the number in the spectrum of~\cite{Dimopoulos1980}, contains a fermion with $|t_a| \ge 5$ and a fermion with $t_a < 0$, and it has $N_f \ge n + 1$.
+\end{proposition}
+
+\begin{proof}
+Evaluating the two matching conditions on the multiples of $b$ gives $\sum_a t_a^3 = \AUV(b) = \tfrac{1}{8} N n + \tfrac{3}{8} n^2 = n(n+1)/2$ and $\sum_a t_a = g_{\mathrm{UV}} \cdot b = n(n+1)/2$. Applying $\sum_j \partial / \partial \alpha_j$ to $\AUV(\alpha) = \sum_a (m^{(a)} \cdot \alpha)^3$ and using $\sum_j m^{(a)}_j = 2 t_a$ gives the last identity, and applying it once more gives $\sum_a t_a^2\, (m^{(a)} \cdot \alpha) = (n+1)\, p_1(\alpha)$. (i) holds because every $t_a$ is odd. (ii) The right-hand side of the last identity is positive definite, while the left-hand side is $\le 0$ on the common zeros of the forms $m^{(a)} \cdot \alpha$ with $t_a > 0$; so these forms have no common zero other than $0$, and there are at least $n$ of them. (iii) The integer $t^3 - t$ vanishes for $t = \pm 1$ and equals $\pm 24$ for $t = \pm 3$. Hence $\sum_a (t_a^3 - t_a) = 0$ forces as many fermions with $t_a = 3$ as with $t_a = -3$, and then $n(n+1)/2 = \sum_a t_a = \#\{a : t_a = 1\} - \#\{a : t_a = -1\} \le N_f$. Finally, if all $t_a$ are positive, then $t_a^3 \ge t_a$ with equality only for $t_a = 1$, so that $\sum_a t_a^3 = \sum_a t_a$ forces $t_a = 1$ for all $a$ and $N_f = n(n+1)/2$; and a spectrum with some $t_a < 0$ has $N_f \ge n + 1$ by (ii).
+\end{proof}
+
+\begin{lemma}[Parities and Residues]\label{lem:residues}
+In the situation of Proposition~\ref{prop:sumrules}, let $S_a = \{i : m^{(a)}_i \text{ is odd}\}$ and $A_i = \{a : i \in S_a\}$, and for a set $A$ of fermions let $u(A)$ be the number of $a \in A$ with $t_a \equiv 3 \pmod 4$. Then:
+\begin{enumerate}
+    \item[\textup{(a)}] every $|S_a|$ is even; $|A_i| \equiv N + 1 \pmod 2$ for every index $i$; $|A_i \cap A_j|$ is odd for all $i \neq j$; and $|A_i \cap A_j \cap A_k|$ is even for all distinct $i, j, k$;
+    \item[\textup{(b)}] $|A_i| + 6\,u(A_i) \equiv n - 1 \pmod 8$ for every index $i$;
+    \item[\textup{(c)}] $N_f + 6\,u \equiv n(n+1)/2 \pmod 8$, where $u$ is the number of all $a$ with $t_a \equiv 3 \pmod 4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $|S_a| \equiv \sum_i m^{(a)}_i = 2t_a$ is even. The other statements are the reductions modulo $2$ of $T(e_i, e_i, e_i) = N + 3$, $T(e_i, e_i, e_j) = 1$ and $T(e_i, e_j, e_k) = 0$, because $T(e_i, e_j, e_k) = \sum_a m^{(a)}_i m^{(a)}_j m^{(a)}_k$.
+
+For an odd integer $t$ put $T_t = (t^2 - 1)/8$ and write $t \equiv 1 + 2u_t + 4v_t \pmod 8$ with $u_t, v_t \in \{0, 1\}$. The parity of $T_t$ depends only on $t$ modulo $8$, and checking $t = 1, 3, 5, 7$ gives $T_t \equiv u_t + v_t \pmod 2$. Consequently, if $A$ is a set of fermions for which $\sum_{a \in A} T_{t_a}$ is even, then the number of $a \in A$ with $v_{t_a} = 1$ has the parity of $u(A)$, and
+\begin{equation}\label{eq:res}
+    \sum_{a \in A} t_a \equiv |A| + 2\,u(A) + 4\,u(A) = |A| + 6\,u(A) \pmod 8 .
+\end{equation}
+
+(c) By~\eqref{eq:sumrules}, $\sum_a t_a (t_a^2 - 1) = 0$, that is, $\sum_a t_a T_{t_a} = 0$. As the $t_a$ are odd, $\sum_a T_{t_a}$ is even, and~\eqref{eq:res} for the set of all fermions, together with $\sum_a t_a = n(n+1)/2$, gives (c).
+
+(b) Fix $i$ and write $r_a = m^{(a)}_i$. The gravitational anomaly, the coefficient of $\alpha_i^3$ in the cubic anomaly, and the coefficient of $\alpha_i^2$ in the last identity of~\eqref{eq:sumrules} give
+\begin{equation*}
+    \sum_a r_a = n + 1, \qquad \sum_a r_a^3 = n + 7, \qquad \sum_a t_a r_a^2 = n + 3 .
+\end{equation*}
+The integer $(r^3 - r)/6$ is even for odd $r$ and has the parity of $r/2$ for even $r$; since $\sum_a (r_a^3 - r_a)/6 = 1$, the number $\mu$ of $a$ with $r_a \equiv 2 \pmod 4$ is odd. Modulo $8$, $r^2$ is $1$, $4$ or $0$ according as $r$ is odd, $r \equiv 2 \pmod 4$ or $r \equiv 0 \pmod 4$, and $4t_a \equiv 4$. Hence $\sum_{a \in A_i} t_a + 4\mu \equiv n + 3$, that is, $\sum_{a \in A_i} t_a \equiv n - 1 \pmod 8$. Moreover, subtracting the gravitational anomaly from the second identity of~\eqref{eq:sumrules} gives $\sum_a (t_a^2 - 1)\, m^{(a)} = 0$, hence $\sum_a T_{t_a}\, m^{(a)} = 0$, and the $i$-th coordinate of this relation modulo $2$ shows that $\sum_{a \in A_i} T_{t_a}$ is even. Now~\eqref{eq:res} for $A = A_i$ gives (b).
+\end{proof}
+
+\begin{theorem}[Minimality of the Dimopoulos--Raby--Susskind Spectrum]\label{thm:DRSmin}
+Consider spectra as in Proposition~\ref{prop:sumrules}: left-handed Weyl fermions with charges in $D_n$ and odd $X$-charges that match both anomalies in~\eqref{eq:AUVfull}.
+\begin{enumerate}
+    \item[\textup{(a)}] For $N = 5, 6, 7, 8$ every such spectrum has at least $n(n+1)/2$ fermions. Thus the spectrum of~\cite{Dimopoulos1980} has the least possible number of fermions.
+    \item[\textup{(b)}] For $N = 9$ the eleven charges
+    \begin{equation}\label{eq:eleven}
+        2e_i, \qquad e_i + (1, 1, 1, 1, 1) \qquad (1 \le i \le 5), \qquad -2\,(1, 1, 1, 1, 1)
+    \end{equation}
+    form such a spectrum, with $X$-charges $1$, $3$ and $-5$, whereas $n(n+1)/2 = 15$. More generally, for $n = 8k + 5$ the charges $2e_i$ taken $k + 1$ times, the charges $e_i + (1, \dots, 1)$, and the charge $-2\,(1, \dots, 1)$ taken $k + 1$ times form such a spectrum with $(n^2 + 12n + 3)/8$ fermions.
+    \item[\textup{(c)}] If there is such a spectrum with $N_f$ fermions for some $n$, then there is one with $N_f + n + 1$ fermions for $n + 1$. Consequently, for every $N \ge 9$ there is such a spectrum with at most $n(n+1)/2 - 4$ fermions.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(b) One has $\sum_i (2\alpha_i)^3 = 8p_3$, $\sum_i (\alpha_i + p_1)^3 = p_3 + 3p_1 p_2 + (n+3)\, p_1^3$ and $(-2p_1)^3 = -8p_1^3$. For $n = 8k + 5$ the cubes of the listed charges therefore add up to $(8k + 9)\, p_3 + 3 p_1 p_2 + (n + 3 - 8k - 8)\, p_1^3 = (n+4)\, p_3 + 3 p_1 p_2$. The charges add up to $\big(2(k+1) + (n+1) - 2(k+1)\big)(1, \dots, 1)$, and their coordinate sums $2$, $n + 1 = 8k + 6$ and $-2n = -16k - 10$ are congruent to $2$ modulo $4$, so that the $X$-charges $1$, $4k + 3$ and $-(8k + 5)$ are odd.
+
+(c) Append a zero to each charge, and add the $n + 1$ charges $e_{n+1} + e_i$ ($i \le n$) and $2e_{n+1}$, which have $X$-charge $1$. With $\beta = \alpha_{n+1}$, the cubes of the new charges add up to $p_3 + 3\beta p_2 + 3\beta^2 p_1 + (n + 8)\, \beta^3$, which is the difference between the cubic anomalies~\eqref{eq:AUVfull} for $n + 1$ and for $n$ variables; and the new charges add up to $(1, \dots, 1, n + 2)$, which is the difference between the gravitational anomalies. The last assertion follows from (b) for $n = 5$, because $n(n+1)/2$ increases by $n + 1$ as well.
+
+(a) For $N = 5$ there is nothing to prove, and the case $N = 6$ is contained in Theorem~\ref{thm:faithful}. Let $N \in \{7, 8\}$ and suppose that $N_f < n(n+1)/2$. We use Lemma~\ref{lem:residues}; recall that $N_f$ is even in both cases, by Proposition~\ref{prop:sumrules}(i).
+
+\emph{The case $N = 7$.} The sets $S_a$ are empty or pairs of indices, and each of the three pairs occurs an odd number of times. Hence $N_f = 4$: one fermion for each pair and one with $S_a = \emptyset$. Each $A_i$ consists of two fermions, so Lemma~\ref{lem:residues}(b) reads $2 + 6\,u(A_i) \equiv 2 \pmod 8$, whence $u(A_i) \equiv 0 \pmod 4$ and $u(A_i) = 0$. Thus $u \le 1$, whereas Lemma~\ref{lem:residues}(c) reads $4 + 6u \equiv 6 \pmod 8$, that is, $u \equiv 3 \pmod 4$: a contradiction.
+
+\emph{The case $N = 8$.} The sets $S_a$ are empty, pairs, or the full set $\{1, 2, 3, 4\}$; by Lemma~\ref{lem:residues}(a) the full set occurs an even number of times and each of the six pairs an odd number of times. Hence $N_f \in \{6, 8\}$, and Lemma~\ref{lem:residues}(c) gives $u \equiv 2 \pmod 4$ if $N_f = 6$ and $u \equiv 3 \pmod 4$ if $N_f = 8$. On the other hand, Lemma~\ref{lem:residues}(b) gives $u(A_i) \equiv 0 \pmod 4$ if $|A_i| = 3$ and $u(A_i) \equiv 1 \pmod 4$ if $|A_i| = 5$. Besides one fermion for each pair, the spectrum contains either nothing else ($N_f = 6$), or two fermions with $S_a = \emptyset$, or two with $S_a = \{1, 2, 3, 4\}$, or two more with $S_a$ equal to one of the pairs, say $\{1, 2\}$.
+
+In the first two cases $|A_i| = 3$ and hence $u(A_i) = 0$ for all $i$, so no fermion attached to a pair has $t_a \equiv 3 \pmod 4$; thus $u = 0$ if $N_f = 6$ and $u \le 2$ if $N_f = 8$. In the third case $|A_i| = 5$ and $u(A_i) \in \{1, 5\}$ for all $i$. If $c \in \{0, 1, 2\}$ of the two fermions with full $S_a$ have $t_a \equiv 3 \pmod 4$, then every index lies in exactly $1$, $0$ or $3$ pairs whose fermion has $t_a \equiv 3 \pmod 4$, for $c = 0$, $1$, $2$ respectively; the number of such pairs is then $2$, $0$ or $6$, and $u = 2$, $1$ or $8$. In the fourth case $|A_3| = |A_4| = 3$ gives $u(A_3) = u(A_4) = 0$, and $|A_1| = 5$ gives $u(A_1) \in \{1, 5\}$; since every pair other than $\{1, 2\}$ meets $\{3, 4\}$, it follows that $u = u(A_1) = 1$. In no case does $u$ have the required residue modulo $4$.
+\end{proof}
+
+\begin{remark}[Beyond $N = 8$]\label{rem:beyond}
+(a) The spectra of Theorem~\ref{thm:DRSmin}(b) are invariant under permutations of the indices but do not fill $\SU(n)$ multiplets: the charges $2e_i$ are only the extremal weights of the symmetric tensor. In accordance with Proposition~\ref{prop:sumrules}, they contain composites of $X$-charge $4k + 3$ and $-(8k + 5)$.
+
+(b) For $N = 9$ the minimal number of fermions is $7$, $9$ or $11$: it is odd, and at least $n + 1 = 6$ by Proposition~\ref{prop:sumrules}. A computer search finds no spectrum with $7$ fermions and charges $|m_i| \le 20$, and none with $9$ fermions and $|m_i| \le 8$.
+
+(c) By parts (b) and (c) of Theorem~\ref{thm:DRSmin}, the minimal number of fermions is at most $n^2/8 + O(n)$ for all $N$, asymptotically a quarter of $n(n+1)/2$, while for even $N$ it is at least $2N - 10$ by Corollary~\ref{cor:faithful}. We do not know its order of growth.
+\end{remark}
+
+\begin{remark}[Symmetric Tensor]\label{rem:BY}
+For the $\SU(N)$ gauge theory with a symmetric tensor $S$ and $n = N + 4$ antifundamentals~\cite{Bars1981}, the same analysis applies with $\nu = (N+2; 1, \dots, 1)$. The charge lattice is again $D_n$; equation~\eqref{eq:thetas} (with $\theta_S$ in place of $\theta_A$) and Lemma~\ref{lem:faithful}(a) hold unchanged; the cubic anomaly is again $N p_3 + 3 p_1 p_2$, now with $N = n - 4$; $g_{\mathrm{UV}} = (n-1)\,(1, \dots, 1)$; and both anomalies are matched by the $n(n-1)/2$ composites $S \bar{F}_i \bar{F}_j$, $i < j$, of charges $e_i + e_j$. In~\eqref{eq:tau} only $\tau_{iin} = \tau_{inn} = N + 3$ and $\tau_{nnn} = n(n-1)/2$ change, and their parities do not. Hence, for even $N \ge 4$, $\RZ \ge 2n - 1 = 2N + 7$ if $N \equiv 2 \pmod 4$ and $\RZ \ge 2n - 2 = 2N + 6$ if $N \equiv 0 \pmod 4$, and Proposition~\ref{prop:sumrules} holds with $n(n+1)/2$ replaced by $n(n-1)/2$, $N - 2$ by $N + 2$ and $n + 1$ by $n - 1$.
+\end{remark}
+
+\subsection{The Cartan Torus of \texorpdfstring{$\SU(n)$}{SU(n)} Alone}\label{sec:cartan}
+
+A weaker hypothesis is that only the Cartan torus $\U(1)^{n-1} \subset \SU(n)$ is preserved, that is, the subtorus $p_1(\alpha) = 0$ of the faithful torus. On it $A$ is neutral, $\AUV$ restricts to $N \sum_i x_i^3$, and $g_{\mathrm{UV}}$ restricts to zero. The integral points of this hyperplane form the $\SU(n)$ coroot lattice
+\begin{equation}
+    H = \left\{x \in \Z^n : \sum_{i=1}^n x_i = 0\right\} \cong \Z^{n-1},
+\end{equation}
+whose dual $H^* = \Hom(H, \Z) = \Z^n / \Z(1, \dots, 1)$ is the weight lattice of $\SU(n)$. When $n$ is even, the parity of the coordinate sum $\sum_i q_i$ is well defined for $q \in H^*$, and we call the weight $q$ \emph{even} or \emph{odd} accordingly; the cocharacter lattice of the Cartan torus is then larger than $H$, namely
+\begin{equation}\label{eq:Hprime}
+    \Lambda \cap \{p_1 = 0\} = H' = H + \Z\, h, \qquad h = \tfrac12 (1, \dots, 1, 1 - n),
+\end{equation}
+and its dual is the lattice of even weights. These are the weights of gauge-invariant composites, which for even $N$ contain an even number of factors $\bar{F}$ by~\eqref{eq:nality}. When $n$ is odd, $\Lambda \cap \{p_1 = 0\} = H$ and all weights occur. We first study the cubic on $H$ with arbitrary weights in $H^*$, which is a question about the root lattice $A_{n-1}$ of independent interest, and treat even weights along the way.
+
+It is convenient to regard the coefficient as a parameter. For $n \ge 2$ and $c \in \Z$ let $\cA_c$ denote the restriction of $c\sum_{i=1}^{n} x_i^3$ to $H$, so that $\AUV$ restricts to $\cA_N$ with $n = N - 4$; its trilinear form is $T(x, y, z) = c \sum_i x_i y_i z_i$. Reduction modulo $2$ identifies $H / 2H$ with
+\begin{equation}
+    E = \Big\{\bar{v} \in \F_2^n : \sum_i \bar{v}_i = 0\Big\},
+\end{equation}
+because the kernel of $H \to \F_2^n$ is $H \cap 2\Z^n = 2H$ and its image is spanned by the classes of the $e_i - e_j$. We write $\one = (1, \dots, 1)$; it lies in $E$ exactly when $n$ is even.
+
+\begin{lemma}[Real and Complex Rank]\label{lem:realrank}
+For even $n \ge 4$ and $c \neq 0$, $\RC(\cA_c) = \RR(\cA_c) = n$.
+\end{lemma}
+
+\begin{proof}
+The $n$ restricted coordinate forms give $\cA_c = \sum_i (c^{1/3} x_i)^3$, so $\RR(\cA_c) \le n$. For the lower bound, first note that $\cA_c$ is concise: if $v \in H \otimes \C$ and $\partial_v \cA_c = 3c \sum_i v_i x_i^2$ vanishes on $H \otimes \C$, then $\sum_i v_i x_i^2 = (\sum_i x_i)\, L(x)$ for a linear form $L = \sum_i L_i x_i$; comparing coefficients gives $v_i = L_i$ and $L_i + L_j = 0$ for all $i \neq j$, hence $L = 0$ and $v = 0$ as $n \ge 3$. A concise cubic in $m = n - 1$ variables of complex rank $m$ is a sum of cubes of $m$ linearly independent forms, hence linearly equivalent to $\sum_{i \le m} y_i^3$, whose projective zero locus is smooth. But the hypersurface $\cA_c = 0$ in $\mathbb{P}(H \otimes \C)$ is singular at $z = (1, \dots, 1, -1, \dots, -1)$, with $n/2$ entries of each sign: $z \in H$, and the differential of $\sum_i x_i^3$ at $z$ is $3\sum_i dx_i$, which vanishes on $H$. Therefore $\RC(\cA_c) \ge m + 1 = n$.
+\end{proof}
+
+\begin{theorem}[Root-Lattice Cubic]\label{thm:root}
+Let $n \ge 3$ and $c \equiv 2 \pmod 4$. Then $\cA_c \in \cC(H)$ is even, and
+\begin{equation}
+    \RZ(\cA_c) \ge 2\,(n - 1).
+\end{equation}
+More precisely, $\kappa_2(\cA_c) = 0$ if $n$ is odd and $\kappa_2(\cA_c) = 1$ if $n$ is even. If $n$ is even and $\cA_c = \sum_{a=1}^{M} (q^{(a)} \cdot x)^3$ with $q^{(a)} \in H^*$, then $\ker \Qb = \{0, \one\}$ when all weights $q^{(a)}$ are even and $\ker \Qb = \{0\}$ otherwise; in both cases $M \ge 2(n-1)$.
+\end{theorem}
+
+\begin{proof}
+In the basis $e_i - e_n$ ($i < n$) of $H$, with coordinates $y_1, \dots, y_{n-1}$, we have $\cA_c = c\big(\sum_i y_i^3 - (\sum_i y_i)^3\big) \in c\,\Z[y]$, so $\cA_c$ is even; it lies in $\cC(H)$, being $c$ times a sum of cubes of the coordinate functions.
+
+\emph{Step 1.} Let $\bar{v} \in E$ with $\bar{v} \neq 0, \one$. Its support $I$ has even size $2m$ with $2 \le 2m < n$; choose $j \notin I$. Let $w \in \Z^n$ have $m + 1$ entries equal to $+1$ and $m - 1$ entries equal to $-1$ on $I$, let $w_j = -2$, and let all other entries be $0$. Then $w \in H$, $w \equiv \bar{v} \pmod 2$, and
+\begin{equation}
+    \cA_c(w) = c\,\big((m+1) - (m-1) - 8\big) = -6c \equiv 4 \pmod 8,
+\end{equation}
+because $c \equiv 2 \pmod 4$. Hence $\bar{v}$ lies in no null subspace.
+
+\emph{Step 2.} Let $n$ be even and let $w \in H$ have all coordinates odd, so that $w_i^2 \equiv 1$ and $w_i^3 \equiv w_i \pmod 8$. For $u, v \in H$, $T(w, u, v) = c\sum_i w_i u_i v_i$ is even, $T(w, w, u) = c\sum_i w_i^2 u_i \equiv c\sum_i u_i = 0 \pmod 8$, and $\cA_c(w) = c\sum_i w_i^3 \equiv c\sum_i w_i = 0 \pmod 8$. Thus $\{0, \one\}$ is a null subspace.
+
+By Steps 1 and 2 the null subspaces are $\{0\}$ and, for even $n$, $\{0, \one\}$. This gives $\kappa_2(\cA_c)$, and for odd $n$ Theorem~\ref{thm:2adic}, applied to the lattice $H$ of rank $n - 1$, gives $\RZ(\cA_c) \ge 2(n-1)$.
+
+\emph{Step 3.} Let $n$ be even and $\cA_c = \sum_{a=1}^{M} (q^{(a)} \cdot x)^3$ with $q^{(a)} \in H^*$. For $w \in H$ with all coordinates odd we have $q \cdot w \equiv \sum_i q_i \pmod 2$, so $\one \in \ker \Qb$ if and only if every $q^{(a)}$ is even. Since $\ker \Qb$ is a null subspace, it equals $\{0, \one\}$ or $\{0\}$ accordingly. If some weight is odd, then $\ker \Qb = \{0\}$ and Theorem~\ref{thm:2adic} gives $M \ge 2(n-1)$.
+
+If all weights are even, they take integer values on the lattice $H'$ of~\eqref{eq:Hprime}, and $\cA_c = \sum_a (q^{(a)} \cdot x)^3$ is a decomposition of $\cA_c$ on $H'$; we apply Theorem~\ref{thm:2adic} on $H'$ (cf.\ Remark~\ref{rem:kappa}(d)). The elements of $H' \setminus H$ are the vectors $a/2$ with all $a_i$ odd and $\sum_i a_i = 0$. Using $a_i^2 \equiv 1 \pmod 8$ and $\sum_i u_i^2 \equiv \sum_i u_i \pmod 2$ one checks in each of the four cases that $\sum_i u_i^2 v_i \in \Z$ for all $u, v \in H'$; hence $T(u, u, v) \in c\,\Z$ and $\cA_c$ is even on $H'$. Now let $w \in H'$ represent a nonzero class of $H' / 2H'$. If $w \in H$, its reduction modulo $2$ lies in $E \setminus \{0, \one\}$, because $H \cap 2H'$ consists of the elements of $H$ with reduction $0$ or $\one$; by Step~1 the class of $w$ contains an element at which $\cA_c \not\equiv 0 \pmod 8$, so it is not null. If $w = a/2 \in H' \setminus H$, then $T(w, e_1 - e_2, e_1 - e_3) = c\, a_1 / 2$ is odd, so the class of $w$ is not null either. Thus $\kappa_2 = \rho_2 = 0$ on $H'$, and $M \ge 2(n-1)$.
+\end{proof}
+
+\begin{corollary}[Chiral $\SU(N)$ on the Cartan Torus]\label{cor:suN}
+Let $N \equiv 2 \pmod 4$ with $N \ge 10$, and $n = N - 4$. Suppose that the IR limit of the $\SU(N)$ gauge theory with $A + (N-4)\bar{F}$ consists of free massless fields, preserves the Cartan torus $\U(1)^{n-1} \subset \SU(n)$, and matches its anomaly $\cA_N$ by massless Weyl fermions with weights in $H^*$. Then the number $N_f^{\mathrm{IR}}$ of massless Weyl fermions of nonzero weight satisfies
+\begin{equation}
+    N_f^{\mathrm{IR}} \ge 2n - 2 = 2N - 10 > n = \RR(\cA_N).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:root} with $c = N$ and $n = N - 4 \equiv 2 \pmod 4$, and Lemma~\ref{lem:realrank}.
+\end{proof}
+
+Theorem~\ref{thm:root} applies verbatim to any theory whose Cartan anomaly is $c\sum_i x_i^3$ on a root lattice $A_{n-1}$ with $c \equiv 2 \pmod 4$; for the theory of Remark~\ref{rem:BY} with $N \equiv 2 \pmod 4$ one has $c = N$, $n = N + 4$, and the bound reads $N_f^{\mathrm{IR}} \ge 2N + 6$.
+
+\begin{proposition}[Sharpness]\label{prop:sharp}
+\begin{enumerate}
+    \item[\textup{(a)}] For $N = 8$ ($n = 4$): $\RZ(\cA_8) = \RR(\cA_8) = 4$, attained by the four even weights $2e_1, \dots, 2e_4$, which also match the vanishing gravitational anomaly. In particular, the hypothesis $N \equiv 2 \pmod 4$ of Corollary~\ref{cor:suN} cannot be weakened to ``$N$ even'', in contrast with Corollary~\ref{cor:faithful}.
+    \item[\textup{(b)}] For $N = 10$ ($n = 6$): $10 \le \RZ(\cA_{10}) \le 12$. The upper bound is attained by the twelve weights obtained by applying~\eqref{eq:I10} to the pairs $(x_1, x_2)$, $(x_3, x_4)$, $(x_5, x_6)$; they are all odd and match the vanishing gravitational anomaly.
+    \item[\textup{(c)}] For $n$ even and $c \equiv 2 \pmod 4$: $\RZ(\cA_c) \le \tfrac{n}{2}\,\RZ(cx^3 + cy^3)$. Hence $2n - 2 \le \RZ(\cA_c) \le 2n$ whenever $c(x^3 + y^3)$ is a sum of four cubes, as is the case for $c = 2, 10, 26$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $\sum_{i=1}^{4} (2x_i)^3 = 8\sum_i x_i^3$; the weights $2e_i$ are even and add up to $2\,(1, 1, 1, 1) = 0$ in $H^*$. The lower bound is $\RZ \ge \RC = 4$, by Lemma~\ref{lem:realrank}.
+
+(b) The lower bound is Theorem~\ref{thm:root}. Applying~\eqref{eq:I10} to the three pairs of variables expresses $10\sum_{i=1}^{6} x_i^3$ as a sum of twelve cubes of integral linear forms on $\Z^6$, hence on $H$. The weights are $4e_i + 5e_j$, $7e_i + 6e_j$, $11e_i + 10e_j$ and $-12e_i - 11e_j$ for $(i, j) = (1, 2), (3, 4), (5, 6)$; their coordinate sums $9, 13, 21, -23$ are odd, and the twelve weights add up to $10\,(1, \dots, 1) = 0$ in $H^*$.
+
+(c) Splitting the variables into $n/2$ pairs gives the inequality; the lower bound is Theorem~\ref{thm:root}. Four-cube representations of $c(x^3 + y^3)$ follow from $2 = 1 + 1$ and $26 = 27 - 1$ for $c = 2, 26$, and from~\eqref{eq:I10} for $c = 10$.
+\end{proof}
+
+A computer search over all linear forms with coefficients of absolute value at most $16$ finds no representation of $c(x^3 + y^3)$ as a sum of four cubes for $c = 6, 14, 18, 22, 30$; thus part~(c) leaves, for instance, the cases $N = 14, 18, 22$ open.
+
+\begin{remark}[Even Weights, and Why the Tensor Is Needed]\label{rem:balanced}
+Let $N \equiv 2 \pmod 4$ and $n = N - 4 \ge 6$.
+
+(i) Gauge-invariant composites have even weights, so for them $\ker \Qb = \{0, \one\}$ on $H$ by Theorem~\ref{thm:root}: with respect to $H$ the charge matrix has rank $n - 2$ modulo $2$, and the bound $2(n-1)$ becomes visible only on the finer lattice $H'$, which reflects the global form of the symmetry group.
+
+(ii) On $H'$ the congruences $\AUV(w) \equiv 0 \pmod 8$ alone would not suffice. For $w = a/2 \in H' \setminus H$ one has $a_i^3 = a_i + 8 k_i a_i$ with $k_i = (a_i^2 - 1)/8$, hence $\AUV(w) = N\sum_i k_i a_i$, and
+\begin{equation}
+    \sum_i k_i a_i \equiv 3(n - p) + \frac{3n - 2p}{4} \pmod 4, \qquad p = \#\{i : a_i \equiv 1 \bmod 4\}
+\end{equation}
+(write $a_i = 4b_i + 1$ or $4b_i + 3$; then $k_i a_i \equiv -b_i$, respectively $3 - b_i$, modulo $4$, and $\sum_i a_i = 0$ gives $\sum_i b_i = -(3n - 2p)/4$). For $p = n/2$ the right-hand side is $2n \equiv 0 \pmod 4$, and all vectors in the class of $w$ modulo $2H'$ again have $p = n/2$. So every element of such a ``balanced'' class satisfies $\AUV \equiv 0 \pmod 8$, and the class is excluded only by the condition on $T(w, u, v)$ in~\eqref{eq:null}; compare Remark~\ref{rem:kappa}(a).
+
+(iii) The twelve-fermion solution of Proposition~\ref{prop:sharp}(b) consists of odd weights and is not realized by gauge-invariant composites. For even weights, the best upper bound we know at $N = 10$ is the value $n(n+1)/2 = 21$ of~\cite{Dimopoulos1980}.
+\end{remark}
+
+\paragraph{Physical implications.}
+Corollary~\ref{cor:faithful} concerns one specific class of IR phases: those in which the maximal torus of the flavor symmetry is unbroken and its perturbative anomalies are carried by free massless fermions. If charges were not quantized, $n + 1 = N - 3$ such fermions would suffice; for even $N$, charge quantization on the faithful torus raises this to at least $2N - 9$ or $2N - 10$. At $N = 6$ the bound is attained by the three composites of~\cite{Dimopoulos1980}. More generally, by Theorem~\ref{thm:DRSmin} the Dimopoulos--Raby--Susskind spectrum has the least possible number of fermions for all $N \le 8$, even among spectra that are not required to fill $\SU(n)$ multiplets; for $N = 8$ this number, $10$, exceeds the $2$-adic bound $6$. For $N \ge 9$ this is no longer true: there are spectra of gauge-invariant composites with fewer fermions, such as the eleven charges~\eqref{eq:eleven} at $N = 9$, which do not fill $\SU(n)$ multiplets and contain composites of $X$-charge $3$ and $-5$, whereas $A\bar{F}\bar{F}$ has $X$-charge $1$. For $N = 9$ the minimum lies between $7$ and $11$, and for $N = 10$ between $11$ and $17$. If only the Cartan torus of $\SU(n)$ is preserved, Corollary~\ref{cor:suN} still gives $2N - 10$ for $N \equiv 2 \pmod 4$, while Proposition~\ref{prop:sharp}(a) shows that there is no arithmetic effect at $N = 8$.
+
+Two caveats limit the physical reach of these statements. First, none of the IR scenarios proposed so far for this theory lies in the excluded ranges. The confining phase of~\cite{Dimopoulos1980}, with a symmetric tensor $B_{ij}$ of composites, has unbroken $\SU(n) \times \U(1)_X$ and $\frac{n(n+1)}{2}$ massless fermions (for even $N$ it was argued to be incompatible with the matching of generalized, mixed $0$-form/$1$-form anomalies~\cite{Bolognesi2021}, a conclusion subsequently contested in~\cite{Smith2022}); and in the scenario of~\cite{Csaki2021}, for even $N$ the flavor symmetry is broken to $\Sp(N-4)$ and there are no massless fermions, so that the torus is not preserved and our corollaries do not apply. Second, we know of no proposal in which the flavor group is broken precisely to its maximal torus; note that ``dynamical Abelianization''~\cite{Bolognesi2022} denotes a different mechanism, the breaking of the \emph{gauge} group to its Cartan subgroup by a bifermion condensate in the adjoint representation. The results of this section are therefore best read as a proof of principle: charge quantization alone can require about twice as many massless fermions as matching with real charges would.
+
+\section{Discussion}\label{sec:disc}
+
+Framing $\U(1)^n$ 't~Hooft anomaly matching as an integral Waring problem opens several natural directions:
+\begin{enumerate}
+    \item \textbf{Mixed $\U(1)$--gravity anomalies:} Matching $g = \sum_a q^{(a)}$ in addition to $\cA$ can only raise the minimal number of fermions, $\RZ(\cA, g) \ge \RZ(\cA)$, and sometimes does (Remark~\ref{rem:min}); Lemma~\ref{lem:domain} characterizes the realizable pairs $(\cA, g)$. In Section~\ref{sec:suN} the gravitational anomaly enters through the sum rules of Proposition~\ref{prop:sumrules} and, in an essential way, through Lemma~\ref{lem:residues} and Theorem~\ref{thm:DRSmin}(a); a general lower bound for $\RZ(\cA, g)$ of this kind would be of interest.
+    \item \textbf{Larger gaps:} Theorem~\ref{thm:2adic} cannot give more than $2n$, and by Remark~\ref{rem:kappa}(c) no argument that is valid over the $2$-adic integers can do better for diagonal forms. Proposition~\ref{prop:nonadd} shows that the obvious candidates for a larger gap, $3\sum_i x_i^3$ and $4\sum_i x_i^3$, do not have rank $3n$ and $4n$, and Remark~\ref{rem:nonadd}(b) shows that the congruence obstructions modulo $9$ behind the one-variable gaps do not scale with $n$. Proposition~\ref{prop:binary} gives $\RZ = 3\RC = 2\RR$ for a binary form; we do not know the rank of a direct sum of several copies of it, and in view of Proposition~\ref{prop:nonadd} there is no reason to expect additivity. Whether $\RZ \ge \gamma\,\RR$ with $\gamma > 2$ is possible for large $n$ is open.
+    \item \textbf{Sharpness:} On the faithful torus the minimal number of fermions in a spectrum of gauge-invariant composites is $n(n+1)/2$ for $N \le 8$ (Theorem~\ref{thm:DRSmin}). For $N = 9$ it is $7$, $9$ or $11$, and for large $N$ we only know that it lies between a linear lower bound (for even $N$) and an upper bound of order $n^2/8$ (Remark~\ref{rem:beyond}). On the root lattice the exact value is open as well: $10 \le \RZ(\cA_{10}) \le 12$, and we do not know whether $\RZ(\cA_N) \le 2n$ for $N = 14, 18, 22$.
+    \item \textbf{Broader chiral gauge theories:} Remark~\ref{rem:BY} covers the theories with a symmetric tensor. For $\psi\chi\eta$ models and other chiral theories one has to determine the faithful torus and compute $\rho_2$ and $\kappa_2$ of the corresponding cubic forms.
+\end{enumerate}
+
+\section*{Code Availability}
+
+The programs used for the computer searches and checks quoted in this paper are available at \url{https://github.com/alirezmota-zo/waring-rank-anomaly-matching}.
+
+\section*{Authorship and Use of AI Tools}
+
+The research program was conceived by Ali Reza Motavalli. The arguments were developed, and the paper was written up, with Gemini~4~Neon (Google) and Claude (Anthropic). The proofs have not yet been independently verified and still require verification. The author takes full responsibility for all content of this paper.
+
+\begin{thebibliography}{99}
+
+\bibitem{tHooft1980}
+G.~'t~Hooft,
+``Naturalness, chiral symmetry, and spontaneous chiral symmetry breaking,''
+\textit{NATO Sci. Ser. B} \textbf{59} (1980), 135--157.
+
+\bibitem{Costa2019}
+D.~B.~Costa, B.~A.~Dobrescu, and P.~J.~Fox,
+``General solution to the $\mathrm{U}(1)$ anomaly equations,''
+\textit{Phys. Rev. Lett.} \textbf{123} (2019), 151601,
+\href{https://arxiv.org/abs/1905.13729}{arXiv:1905.13729}.
+
+\bibitem{Allanach2020}
+B.~C.~Allanach, B.~Gripaios, and J.~Tooby-Smith,
+``Geometric general solution to the $\mathrm{U}(1)$ anomaly equations,''
+\textit{JHEP} \textbf{05} (2020), 065,
+\href{https://arxiv.org/abs/1912.04804}{arXiv:1912.04804}.
+
+\bibitem{Lohitsiri2020}
+N.~Lohitsiri and D.~Tong,
+``Hypercharge quantisation and Fermat's last theorem,''
+\textit{SciPost Phys.} \textbf{8} (2020), 009,
+\href{https://arxiv.org/abs/1907.00514}{arXiv:1907.00514}.
+
+\bibitem{Wright1934}
+E.~M.~Wright,
+``An easier Waring's problem,''
+\textit{J. London Math. Soc.} \textbf{9} (1934), 267--272.
+
+\bibitem{Mordell1936}
+L.~J.~Mordell,
+``On the representation of a binary cubic form as a sum of cubes,''
+\textit{J. London Math. Soc.} \textbf{11} (1936), 204--208.
+
+\bibitem{Mordell1967}
+L.~J.~Mordell,
+``Binary cubic forms expressed as a sum of seven cubes of linear forms,''
+\textit{J. London Math. Soc.} \textbf{42} (1967), 646--651.
+
+\bibitem{Mordell1930}
+L.~J.~Mordell,
+``A new Waring's problem with squares of linear forms,''
+\textit{Quart. J. Math. Oxford} \textbf{1} (1930), 276--288.
+
+\bibitem{Ko1937}
+C.~Ko,
+``On the representation of a quadratic form as a sum of squares of linear forms,''
+\textit{Quart. J. Math. Oxford} \textbf{8} (1937), 81--98.
+
+\bibitem{KimOh2005}
+M.-H.~Kim and B.-K.~Oh,
+``Representations of integral quadratic forms by sums of squares,''
+\textit{Math. Z.} \textbf{250} (2005), 427--442.
+
+\bibitem{Reznick2013}
+B.~Reznick,
+``On the length of binary forms,''
+in \textit{Quadratic and Higher Degree Forms}, Dev. Math. \textbf{31}, Springer (2013),
+\href{https://arxiv.org/abs/1007.5485}{arXiv:1007.5485}.
+
+\bibitem{KrasenskyYatsyna}
+J.~Kr\'asensk\'y and P.~Yatsyna,
+``On quadratic Waring's problem in totally real number fields,''
+\href{https://arxiv.org/abs/2112.15243}{arXiv:2112.15243}.
+
+\bibitem{Amy2019}
+M.~Amy and M.~Mosca,
+``$T$-count optimization and Reed--Muller codes,''
+\textit{IEEE Trans. Inform. Theory} \textbf{65} (2019),
+\href{https://doi.org/10.1109/TIT.2019.2906374}{doi:10.1109/TIT.2019.2906374},
+\href{https://arxiv.org/abs/1601.07363}{arXiv:1601.07363}.
+
+\bibitem{Heyfron2018}
+L.~E.~Heyfron and E.~T.~Campbell,
+``An efficient quantum compiler that reduces $T$ count,''
+\textit{Quantum Sci. Technol.} \textbf{4} (2018), 015004,
+\href{https://arxiv.org/abs/1712.01557}{arXiv:1712.01557}.
+
+\bibitem{Shitov2016}
+Y.~Shitov,
+``How hard is the tensor rank?,''
+\href{https://arxiv.org/abs/1611.01559}{arXiv:1611.01559}.
+
+\bibitem{PutrovWang2023}
+P.~Putrov and J.~Wang,
+``Categorical symmetry of the Standard Model from gravitational anomaly,''
+\href{https://arxiv.org/abs/2302.14862}{arXiv:2302.14862}.
+
+\bibitem{Carlini2015}
+E.~Carlini, M.~V.~Catalisano, and L.~Chiantini,
+``Progress on the symmetric Strassen conjecture,''
+\textit{J. Pure Appl. Algebra} \textbf{219} (2015), 3149--3157,
+\href{https://arxiv.org/abs/1405.3721}{arXiv:1405.3721}.
+
+\bibitem{Teitler2015}
+Z.~Teitler,
+``Sufficient conditions for Strassen's additivity conjecture,''
+\textit{Illinois J. Math.} \textbf{59} (2015), 1071--1085,
+\href{https://arxiv.org/abs/1604.07691}{arXiv:1604.07691}.
+
+\bibitem{Dimopoulos1980}
+S.~Dimopoulos, S.~Raby, and L.~Susskind,
+``Light composite fermions,''
+\textit{Nucl. Phys. B} \textbf{173} (1980), 208--228.
+
+\bibitem{Bolognesi2020}
+S.~Bolognesi, K.~Konishi, and A.~Luzio,
+``Dynamics from symmetries in chiral $\mathrm{SU}(N)$ gauge theories,''
+\textit{JHEP} \textbf{09} (2020), 001,
+\href{https://arxiv.org/abs/2004.06639}{arXiv:2004.06639}.
+
+\bibitem{Bolognesi2021}
+S.~Bolognesi, K.~Konishi, and A.~Luzio,
+``Probing the dynamics of chiral $\mathrm{SU}(N)$ gauge theories via generalized anomalies,''
+\textit{Phys. Rev. D} \textbf{103} (2021), 094016,
+\href{https://arxiv.org/abs/2101.02601}{arXiv:2101.02601}.
+
+\bibitem{Csaki2021}
+C.~Cs\'aki, H.~Murayama, and O.~Telem,
+``Some exact results in chiral gauge theories,''
+\textit{Phys. Rev. D} \textbf{104} (2021), 065018,
+\href{https://arxiv.org/abs/2104.10171}{arXiv:2104.10171}.
+
+\bibitem{Smith2022}
+P.~Boyle~Smith, A.~Karasik, N.~Lohitsiri, and D.~Tong,
+``On discrete anomalies in chiral gauge theories,''
+\textit{JHEP} \textbf{01} (2022), 112,
+\href{https://arxiv.org/abs/2106.06402}{arXiv:2106.06402}.
+
+\bibitem{Bars1981}
+I.~Bars and S.~Yankielowicz,
+``Composite quarks and leptons as solutions of anomaly constraints,''
+\textit{Phys. Lett. B} \textbf{101} (1981), 159--165.
+
+\bibitem{Bolognesi2022}
+S.~Bolognesi, K.~Konishi, and A.~Luzio,
+``Dynamical Abelianization and anomalies in chiral gauge theories,''
+\textit{JHEP} \textbf{12} (2022), 110,
+\href{https://arxiv.org/abs/2206.00538}{arXiv:2206.00538}.
+
+\end{thebibliography}
+
+\end{document}

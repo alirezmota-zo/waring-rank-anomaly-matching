@@ -1,0 +1,198 @@
+== identities used in Propositions 9, 10, 23 and Remark 11
+I1 (3x^3+3y^3, 5 cubes): True count 5
+I2 (4x^3+4y^3, 5 cubes): True count 5
+I3 (10x^3+10y^3, 4 cubes): True count 4
+generators: True True True
+n=2: 4 sum x^3 == sum x^3 + 3 (sum x)^3 mod 9: True | 3 sum x^3 == 3 (sum x)^3 mod 9: True
+n=3: 4 sum x^3 == sum x^3 + 3 (sum x)^3 mod 9: True | 3 sum x^3 == 3 (sum x)^3 mod 9: True
+n=5: 4 sum x^3 == sum x^3 + 3 (sum x)^3 mod 9: True | 3 sum x^3 == 3 (sum x)^3 mod 9: True
+N=10: 12 cubes give 10*sum x_i^3 on Z^6: True count 12
+   coordinate sums of the weights (sign absorbed): [-23, -23, -23, 9, 9, 9, 13, 13, 13, 21, 21, 21]
+   gravitational sum: [10, 10, 10, 10, 10, 10]
+N=8: (2x_i)^3: True
+H' half-integral lifts n=6, N=10: residues of A(w) mod 8 by min(p,n-p): {1: [2, 6], 3: [0]}
+   A and T(u,u,v) even on H': True
+H' half-integral lifts n=10, N=14: residues of A(w) mod 8 by min(p,n-p): {1: [4], 3: [2, 6], 5: [0]}
+   A and T(u,u,v) even on H': True
+H' half-integral lifts n=14, N=18: residues of A(w) mod 8 by min(p,n-p): {1: [2, 6], 3: [4], 5: [2, 6], 7: [0]}
+   A and T(u,u,v) even on H': True
+== Proposition 9: no representation of c(x^3+y^3), c = 3, 4, by four or fewer cubes, |coeff| <= 12
+c=3 N=2 B=12: forms=624 halves=(624,624) hits=0
+c=3 N=3 B=12: forms=624 halves=(624,195000) hits=0
+c=3 N=4 B=12: forms=624 halves=(195000,195000) hits=0
+c=4 N=2 B=12: forms=624 halves=(624,624) hits=0
+c=4 N=3 B=12: forms=624 halves=(624,195000) hits=0
+c=4 N=4 B=12: forms=624 halves=(195000,195000) hits=0
+== after Proposition 23: no four-cube representation of c(x^3+y^3), c = 6,14,18,22,30, |coeff| <= 16
+target=(6, 0, 0, 6) N=4 B=16: hits=0 []
+target=(14, 0, 0, 14) N=4 B=16: hits=0 []
+target=(18, 0, 0, 18) N=4 B=16: hits=0 []
+target=(22, 0, 0, 22) N=4 B=16: hits=0 []
+target=(30, 0, 0, 30) N=4 B=16: hits=0 []
+== Proposition 10, Corollary 14, Theorem 17 (N = 7)
+(1) binary form 2x^3 - 6xy^2, tensor data (2,0,-2,0):
+target=(2, 0, -2, 0) N=2 B=12: hits=0 []
+target=(2, 0, -2, 0) N=3 B=12: hits=0 []
+target=(2, 0, -2, 0) N=4 B=12: hits=0 []
+target=(2, 0, -2, 0) N=5 B=9: hits=0 []
+target=(2, 0, -2, 0) N=6 B=6: hits=150 [[(-5, -1), (-5, 1), (-1, 0), (4, -1), (4, 1), (5, 0)]]
+(2) N = 6: A_UV = 9x^3 + 3x^2y + 3xy^2 + 9y^3, tensor data (9,1,1,9):
+   one-fermion solutions: []   two-fermion solutions with |charge| <= 60: []
+   three-fermion solutions with |charge| <= 12: [((0, 2), (1, 1), (2, 0))]
+(3) N = 7: X-charge patterns with four fermions, |t| <= 201: []
+== invariants rho_2, kappa_2 on the faithful torus and on H' (Theorems 13 and 21, Remarks 19 and 24)
+Proposition 10 (form 2x^3 - 6xy^2): mod-9 types: [(-1, -1, -1), (-1, 0, 1), (-1, 1, 0), (0, -1, 1), (0, 0, 0), (0, 1, -1), (1, -1, 0), (1, 0, -1), (1, 1, 1)]
+Proposition 10: residue vector (2,-4,-4) reachable with N terms: {0: False, 1: False, 2: False, 3: False, 4: False, 5: False, 6: True}
+UV = N p3 + 3 p1 p2 = candidate multiplet, with gravity:  A-model N=6: True   S-model N=6: True
+UV = N p3 + 3 p1 p2 = candidate multiplet, with gravity:  A-model N=8: True   S-model N=8: True
+UV = N p3 + 3 p1 p2 = candidate multiplet, with gravity:  A-model N=10: True   S-model N=10: True
+UV = N p3 + 3 p1 p2 = candidate multiplet, with gravity:  A-model N=12: True   S-model N=12: True
+UV = N p3 + 3 p1 p2 = candidate multiplet, with gravity:  A-model N=14: True   S-model N=14: True
+UV = N p3 + 3 p1 p2 = candidate multiplet, with gravity:  A-model N=16: True   S-model N=16: True
+UV = N p3 + 3 p1 p2 = candidate multiplet, with gravity:  A-model N=18: True   S-model N=18: True
+--- full faithful torus, A-model (n = N-4)
+A full: N=6 n=2 dim=2 integral=True G-sym=True rho2=1 #refined-null=0 #mod8-null=0  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 3
+     refined-null: []  mod8-null: []
+A full: N=8 n=4 dim=4 integral=True G-sym=True rho2=2 #refined-null=0 #mod8-null=0  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 6
+A full: N=10 n=6 dim=6 integral=True G-sym=True rho2=1 #refined-null=0 #mod8-null=10  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 11
+     refined-null: []  mod8-null: [(0, 0, 1, 1, 1, 1), (0, 1, 0, 1, 1, 1), (0, 1, 1, 0, 1, 1), (0, 1, 1, 1, 0, 1), (1, 0, 0, 1, 1, 1), (1, 0, 1, 0, 1, 1), (1, 0, 1, 1, 0, 1), (1, 1, 0, 0, 1, 1), (1, 1, 0, 1, 0, 1), (1, 1, 1, 0, 0, 1)]
+A full: N=12 n=8 dim=8 integral=True G-sym=True rho2=2 #refined-null=0 #mod8-null=35  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 14
+A full: N=14 n=10 dim=10 integral=True G-sym=True rho2=1 #refined-null=0 #mod8-null=0  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 19
+A full: N=16 n=12 dim=12 integral=True G-sym=True rho2=2 #refined-null=0 #mod8-null=495  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 22
+A full: N=18 n=14 dim=14 integral=True G-sym=True rho2=1 #refined-null=0 #mod8-null=1716  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 27
+--- full faithful torus, S-model (n = N+4)
+S full: N=2 n=6 dim=6 integral=True G-sym=True rho2=1 #refined-null=0 #mod8-null=0  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 11
+S full: N=4 n=8 dim=8 integral=True G-sym=True rho2=2 #refined-null=0 #mod8-null=35  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 14
+S full: N=6 n=10 dim=10 integral=True G-sym=True rho2=1 #refined-null=0 #mod8-null=126  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 19
+S full: N=8 n=12 dim=12 integral=True G-sym=True rho2=2 #refined-null=0 #mod8-null=495  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 22
+S full: N=10 n=14 dim=14 integral=True G-sym=True rho2=1 #refined-null=0 #mod8-null=0  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 27
+--- SU(n) Cartan with physical weights (lattice H'), A-model
+A H': N=6 n=2 dim=1 integral=True G-sym=True rho2=0 #refined-null=1 #mod8-null=1  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): kappa>0
+A H': N=8 n=4 dim=3 integral=True G-sym=True rho2=0 #refined-null=7 #mod8-null=7  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): kappa>0
+     refined-null: [(0, 0, 1), (0, 1, 0), (0, 1, 1), (1, 0, 0), (1, 0, 1), (1, 1, 0), (1, 1, 1)]  mod8-null: [(0, 0, 1), (0, 1, 0), (0, 1, 1), (1, 0, 0), (1, 0, 1), (1, 1, 0), (1, 1, 1)]
+A H': N=10 n=6 dim=5 integral=True G-sym=True rho2=0 #refined-null=0 #mod8-null=10  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 10
+     refined-null: []  mod8-null: [(0, 0, 0, 0, 1), (0, 0, 1, 0, 1), (0, 0, 1, 1, 1), (0, 1, 0, 0, 1), (0, 1, 0, 1, 1), (0, 1, 1, 1, 1), (1, 0, 0, 0, 1), (1, 0, 0, 1, 1), (1, 0, 1, 1, 1), (1, 1, 0, 1, 1)]
+A H': N=12 n=8 dim=7 integral=True G-sym=True rho2=0 #refined-null=99 #mod8-null=99  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): kappa>0
+A H': N=14 n=10 dim=9 integral=True G-sym=True rho2=0 #refined-null=0 #mod8-null=126  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 18
+A H': N=16 n=12 dim=11 integral=True G-sym=True rho2=0 #refined-null=2047 #mod8-null=2047  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): kappa>0
+A H': N=18 n=14 dim=13 integral=True G-sym=True rho2=0 #refined-null=0 #mod8-null=1716  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 26
+N=6: A_UV(c=(1,1)) = 36
+N=10 class (1,1,1,0,0,1): residues of A over 4000 lifts mod 8: [0] ; pairs (j,k) with T(w,u_j,u_k) odd: [(0, 1), (0, 2), (1, 2), (3, 4)]
+--- root-lattice cubic c*sum x_i^3 on H' (even n), general c = 2 mod 4
+c=2 H': N=2 n=4 dim=3 integral=True G-sym=True rho2=0 #refined-null=0 #mod8-null=3  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 6
+c=2 H': N=2 n=6 dim=5 integral=True G-sym=True rho2=0 #refined-null=0 #mod8-null=10  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 10
+c=2 H': N=2 n=8 dim=7 integral=True G-sym=True rho2=0 #refined-null=0 #mod8-null=35  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 14
+c=2 H': N=2 n=10 dim=9 integral=True G-sym=True rho2=0 #refined-null=0 #mod8-null=126  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 18
+c=6 H': N=6 n=4 dim=3 integral=True G-sym=True rho2=0 #refined-null=0 #mod8-null=3  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 6
+c=6 H': N=6 n=6 dim=5 integral=True G-sym=True rho2=0 #refined-null=0 #mod8-null=10  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 10
+c=6 H': N=6 n=8 dim=7 integral=True G-sym=True rho2=0 #refined-null=0 #mod8-null=35  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 14
+c=6 H': N=6 n=10 dim=9 integral=True G-sym=True rho2=0 #refined-null=0 #mod8-null=126  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 18
+c=10 H': N=10 n=4 dim=3 integral=True G-sym=True rho2=0 #refined-null=0 #mod8-null=3  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 6
+c=10 H': N=10 n=6 dim=5 integral=True G-sym=True rho2=0 #refined-null=0 #mod8-null=10  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 10
+c=10 H': N=10 n=8 dim=7 integral=True G-sym=True rho2=0 #refined-null=0 #mod8-null=35  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 14
+c=10 H': N=10 n=10 dim=9 integral=True G-sym=True rho2=0 #refined-null=0 #mod8-null=126  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 18
+c=14 H': N=14 n=4 dim=3 integral=True G-sym=True rho2=0 #refined-null=0 #mod8-null=3  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 6
+c=14 H': N=14 n=6 dim=5 integral=True G-sym=True rho2=0 #refined-null=0 #mod8-null=10  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 10
+c=14 H': N=14 n=8 dim=7 integral=True G-sym=True rho2=0 #refined-null=0 #mod8-null=35  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 14
+c=14 H': N=14 n=10 dim=9 integral=True G-sym=True rho2=0 #refined-null=0 #mod8-null=126  => bound 2*dim - rho2 - 2*kappa (kappa=0 if no refined-null): 18
+--- same on H (basis e_i - e_n): expect kappa = 1 for even n (class of all-ones), 0 for odd n
+c=2 n=3 on H: rho2=0 refined-null=[] mod8-null=[]
+c=2 n=4 on H: rho2=0 refined-null=[(1, 1, 1)] mod8-null=[(1, 1, 1)]
+c=2 n=5 on H: rho2=0 refined-null=[] mod8-null=[]
+c=2 n=6 on H: rho2=0 refined-null=[(1, 1, 1, 1, 1)] mod8-null=[(1, 1, 1, 1, 1)]
+c=2 n=7 on H: rho2=0 refined-null=[] mod8-null=[]
+c=2 n=8 on H: rho2=0 refined-null=[(1, 1, 1, 1, 1, 1, 1)] mod8-null=[(1, 1, 1, 1, 1, 1, 1)]
+c=10 n=3 on H: rho2=0 refined-null=[] mod8-null=[]
+c=10 n=4 on H: rho2=0 refined-null=[(1, 1, 1)] mod8-null=[(1, 1, 1)]
+c=10 n=5 on H: rho2=0 refined-null=[] mod8-null=[]
+c=10 n=6 on H: rho2=0 refined-null=[(1, 1, 1, 1, 1)] mod8-null=[(1, 1, 1, 1, 1)]
+c=10 n=7 on H: rho2=0 refined-null=[] mod8-null=[]
+c=10 n=8 on H: rho2=0 refined-null=[(1, 1, 1, 1, 1, 1, 1)] mod8-null=[(1, 1, 1, 1, 1, 1, 1)]
+--- sum rules and the quadratic identity on the DRS spectrum, and at random points
+N=5: quadratic identity True;  A(b) = 1  g.b = 1  n(n+1)/2 = 1
+N=6: quadratic identity True;  A(b) = 3  g.b = 3  n(n+1)/2 = 3
+N=7: quadratic identity True;  A(b) = 6  g.b = 6  n(n+1)/2 = 6
+N=8: quadratic identity True;  A(b) = 10  g.b = 10  n(n+1)/2 = 10
+N=10: quadratic identity True;  A(b) = 21  g.b = 21  n(n+1)/2 = 21
+N=12: quadratic identity True;  A(b) = 36  g.b = 36  n(n+1)/2 = 36
+A N= 6 n= 2 {'iii': 9, 'iij': None, 'ijk': None, 'ijn': None, 'iin': 5, 'inn': 3, 'nnn': 3}
+S N= 6 n= 10 {'iii': 9, 'iij': 1, 'ijk': 0, 'ijn': 1, 'iin': 9, 'inn': 9, 'nnn': 45}
+A N= 8 n= 4 {'iii': 11, 'iij': 1, 'ijk': 0, 'ijn': 1, 'iin': 7, 'inn': 5, 'nnn': 10}
+S N= 8 n= 12 {'iii': 11, 'iij': 1, 'ijk': 0, 'ijn': 1, 'iin': 11, 'inn': 11, 'nnn': 66}
+A N= 10 n= 6 {'iii': 13, 'iij': 1, 'ijk': 0, 'ijn': 1, 'iin': 9, 'inn': 7, 'nnn': 21}
+S N= 10 n= 14 {'iii': 13, 'iij': 1, 'ijk': 0, 'ijn': 1, 'iin': 13, 'inn': 13, 'nnn': 91}
+A N= 12 n= 8 {'iii': 15, 'iij': 1, 'ijk': 0, 'ijn': 1, 'iin': 11, 'inn': 9, 'nnn': 36}
+S N= 12 n= 16 {'iii': 15, 'iij': 1, 'ijk': 0, 'ijn': 1, 'iin': 15, 'inn': 15, 'nnn': 120}
+== Theorem 17(b),(c): spectra with fewer fermions than Dimopoulos-Raby-Susskind
+DRS itself:
+N=5 n=1: fermions=1  DRS=1  lattice/parity=True cubic=True gravity=True  X-charges=[(1, 1)]
+N=6 n=2: fermions=3  DRS=3  lattice/parity=True cubic=True gravity=True  X-charges=[(1, 3)]
+N=7 n=3: fermions=6  DRS=6  lattice/parity=True cubic=True gravity=True  X-charges=[(1, 6)]
+N=8 n=4: fermions=10  DRS=10  lattice/parity=True cubic=True gravity=True  X-charges=[(1, 10)]
+N=9 n=5: fermions=15  DRS=15  lattice/parity=True cubic=True gravity=True  X-charges=[(1, 15)]
+N=10 n=6: fermions=21  DRS=21  lattice/parity=True cubic=True gravity=True  X-charges=[(1, 21)]
+new spectra, n = 5 (mod 8):
+N=9 n=5: fermions=11  DRS=15  lattice/parity=True cubic=True gravity=True  X-charges=[(-5, 1), (1, 5), (3, 5)]
+   count formula (n^2+12n+3)/8 = 11
+N=17 n=13: fermions=41  DRS=91  lattice/parity=True cubic=True gravity=True  X-charges=[(-13, 2), (1, 26), (7, 13)]
+   count formula (n^2+12n+3)/8 = 41
+N=25 n=21: fermions=87  DRS=231  lattice/parity=True cubic=True gravity=True  X-charges=[(-21, 3), (1, 63), (11, 21)]
+   count formula (n^2+12n+3)/8 = 87
+N=33 n=29: fermions=149  DRS=435  lattice/parity=True cubic=True gravity=True  X-charges=[(-29, 4), (1, 116), (15, 29)]
+   count formula (n^2+12n+3)/8 = 149
+N = 9 spectrum explicitly: [(2, 0, 0, 0, 0), (0, 2, 0, 0, 0), (0, 0, 2, 0, 0), (0, 0, 0, 2, 0), (0, 0, 0, 0, 2), (2, 1, 1, 1, 1), (1, 2, 1, 1, 1), (1, 1, 2, 1, 1), (1, 1, 1, 2, 1), (1, 1, 1, 1, 2), (-2, -2, -2, -2, -2)]
+extension n -> n+1 starting from n = 5:
+N=10 n=6: fermions=17  DRS=21  lattice/parity=True cubic=True gravity=True  X-charges=[(-5, 1), (1, 11), (3, 5)]
+N=11 n=7: fermions=24  DRS=28  lattice/parity=True cubic=True gravity=True  X-charges=[(-5, 1), (1, 18), (3, 5)]
+N=12 n=8: fermions=32  DRS=36  lattice/parity=True cubic=True gravity=True  X-charges=[(-5, 1), (1, 26), (3, 5)]
+N=13 n=9: fermions=41  DRS=45  lattice/parity=True cubic=True gravity=True  X-charges=[(-5, 1), (1, 35), (3, 5)]
+N=14 n=10: fermions=51  DRS=55  lattice/parity=True cubic=True gravity=True  X-charges=[(-5, 1), (1, 45), (3, 5)]
+N=15 n=11: fermions=62  DRS=66  lattice/parity=True cubic=True gravity=True  X-charges=[(-5, 1), (1, 56), (3, 5)]
+N=16 n=12: fermions=74  DRS=78  lattice/parity=True cubic=True gravity=True  X-charges=[(-5, 1), (1, 68), (3, 5)]
+== Proposition 15 and Lemma 16 checked on all spectra
+n= 1 N= 5 DRS                fermions=  1 DRS=  1  valid spectrum=True  sum rules + lemma=True
+n= 2 N= 6 DRS                fermions=  3 DRS=  3  valid spectrum=True  sum rules + lemma=True
+n= 3 N= 7 DRS                fermions=  6 DRS=  6  valid spectrum=True  sum rules + lemma=True
+n= 4 N= 8 DRS                fermions= 10 DRS= 10  valid spectrum=True  sum rules + lemma=True
+n= 5 N= 9 DRS                fermions= 15 DRS= 15  valid spectrum=True  sum rules + lemma=True
+n= 6 N=10 DRS                fermions= 21 DRS= 21  valid spectrum=True  sum rules + lemma=True
+n= 7 N=11 DRS                fermions= 28 DRS= 28  valid spectrum=True  sum rules + lemma=True
+n= 8 N=12 DRS                fermions= 36 DRS= 36  valid spectrum=True  sum rules + lemma=True
+n= 5 N= 9 family n=5 mod 8   fermions= 11 DRS= 15  valid spectrum=True  sum rules + lemma=True
+n=13 N=17 family n=5 mod 8   fermions= 41 DRS= 91  valid spectrum=True  sum rules + lemma=True
+n=21 N=25 family n=5 mod 8   fermions= 87 DRS=231  valid spectrum=True  sum rules + lemma=True
+n= 6 N=10 extended           fermions= 17 DRS= 21  valid spectrum=True  sum rules + lemma=True
+n= 7 N=11 extended           fermions= 24 DRS= 28  valid spectrum=True  sum rules + lemma=True
+n= 8 N=12 extended           fermions= 32 DRS= 36  valid spectrum=True  sum rules + lemma=True
+n= 9 N=13 extended           fermions= 41 DRS= 45  valid spectrum=True  sum rules + lemma=True
+n=10 N=14 extended           fermions= 51 DRS= 55  valid spectrum=True  sum rules + lemma=True
+n=11 N=15 extended           fermions= 62 DRS= 66  valid spectrum=True  sum rules + lemma=True
+n=11 N=15 family n=3 mod 8   fermions= 34 DRS= 66  valid spectrum=True  sum rules + lemma=True
+n=19 N=23 family n=3 mod 8   fermions= 78 DRS=190  valid spectrum=True  sum rules + lemma=True
+n= 7 N=11 ansatz n=7         fermions= 30 DRS= 28  valid spectrum=True  sum rules + lemma=True
+ALL OK: True
+== Theorem 17(a): exhaustive enumeration of supports and residues
+6 fermions (one per pair): 0 residue assignments satisfy all conditions
+8 fermions, extras (empty, empty): 0
+8 fermions, extras (full, full):   0
+8 fermions, extras on pair (0, 1):     0
+8 fermions, extras on pair (0, 2):     0
+8 fermions, extras on pair (0, 3):     0
+8 fermions, extras on pair (1, 2):     0
+8 fermions, extras on pair (1, 3):     0
+8 fermions, extras on pair (2, 3):     0
+control, DRS residues pass: True
+n=2 (N=6), 1 fermions: 1 support configurations satisfy the mod-2 tensor; 0 also admit residues
+n=2 (N=6), 2 fermions: 1 support configurations satisfy the mod-2 tensor; 0 also admit residues
+n=2 (N=6), 3 fermions: 2 support configurations satisfy the mod-2 tensor; 1 also admit residues
+     e.g. supports: [(0, 1), (), ()]
+n=3 (N=7), 2 fermions: 0 support configurations satisfy the mod-2 tensor; 0 also admit residues
+n=3 (N=7), 4 fermions: 1 support configurations satisfy the mod-2 tensor; 0 also admit residues
+n=3 (N=7), 6 fermions: 4 support configurations satisfy the mod-2 tensor; 1 also admit residues
+     e.g. supports: [(0, 1), (0, 2), (1, 2), (), (), ()]
+n=4 (N=8), 6 fermions: 1 support configurations satisfy the mod-2 tensor; 0 also admit residues
+n=4 (N=8), 8 fermions: 8 support configurations satisfy the mod-2 tensor; 0 also admit residues
+n=4 (N=8), 10 fermions: 36 support configurations satisfy the mod-2 tensor; 3 also admit residues
+     e.g. supports: [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3), (), (), (), ()]
+     e.g. supports: [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3), (0, 1, 2, 3), (0, 1, 2, 3), (), ()]
+     e.g. supports: [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3), (0, 1, 2, 3), (0, 1, 2, 3), (0, 1, 2, 3), (0, 1, 2, 3)]
