@@ -1,6 +1,6 @@
 # Arithmetic lower bounds on chiral fermion spectra via the integral Waring rank of U(1)^n 't Hooft anomalies
 
-**Ali Reza Motavalli** · Preprint, 19 December 2026
+**Ali Reza Motavalli** · Preprint, 19 December 2026 · [Zenodo record](https://doi.org/10.5281/zenodo.25401620) · CC BY 4.0
 
 [Read the paper](./Waring-Rank-Anomaly-Matching.pdf) · [LaTeX source](./Waring-Rank-Anomaly-Matching.tex) · [Verification scripts](./scripts) · [SHA-256 digests](./SHA256SUMS)
 
