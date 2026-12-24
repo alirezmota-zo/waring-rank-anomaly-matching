@@ -1,12 +1,16 @@
 \documentclass[11pt,a4paper]{article}
 
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage{microtype}
+\renewcommand{\encodingdefault}{TU}
+\input{ot1lmr.fd}
+\DeclareFontShape{OT1}{lmr}{bx}{n}{<->rm-lmbx10}{}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{12}{10}{8}{6}
+\DeclareMathSizes{14.4}{10}{8}{6}
+\DeclareMathSizes{17.28}{10}{8}{6}
+\setlength{\emergencystretch}{2em}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs}
+\usepackage{amsmath,amssymb,amsthm}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 \hypersetup{pdftitle={Arithmetic Lower Bounds on Chiral Fermion Spectra via the Integral Waring Rank of U(1)\textasciicircum n 't Hooft Anomalies}, pdfauthor={Ali Reza Motavalli}}
 
@@ -47,18 +51,18 @@
 \newcommand{\AUV}{\cA_{\mathrm{UV}}}     % UV anomaly on the faithful torus
 \newcommand{\cB}{\mathcal{B}}            % binary example
 
-\title{\textbf{Arithmetic Lower Bounds on Chiral Fermion Spectra via the Integral Waring Rank of $\U(1)^n$ 't Hooft Anomalies}}
+\title{Arithmetic Lower Bounds on Chiral Fermion Spectra via the Integral Waring Rank of U(1)\textsuperscript{n} 't Hooft Anomalies}
 
 \author{Ali Reza Motavalli}
 % Contact details (email, affiliation, ORCID) can be added with \thanks{...} after the name.
-\date{December 19, 2026}
+\date{}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Perturbative cubic 't~Hooft anomaly matching for a compact $\U(1)^n$ global symmetry in $3+1$ dimensions writes the anomaly polynomial $\cA$ as a sum of cubes of integral linear forms, one for each massless Weyl fermion of a free infrared theory. The minimal number of fermions is therefore the \emph{integral Waring rank} $\RZ(\cA)$, an arithmetic refinement of the real rank $\RR(\cA)$ that would apply if charges were not quantized. We characterize the forms of finite rank and prove a $2$-adic bound $\RZ(\cA) \ge 2\,(n - \kappa_2(\cA)) - \rho_2(\cA)$ in terms of invariants of the anomaly tensor modulo $2$ and $8$; it gives $\RZ = 2n = 2\RR$ for $2\sum_i x_i^3$. The integral rank is not additive: $\RZ(3x^3 + 3y^3) = 5$, although $\RZ(3x^3) = 3$. For the chiral $\SU(N)$ gauge theory with an antisymmetric tensor and $N - 4$ antifundamentals, we work on the maximal torus of the faithfully acting flavor symmetry. For even $N$, any infrared phase that preserves this torus and matches its anomaly with free massless fermions contains at least $2N - 9$ of them if $N \equiv 2 \pmod 4$ and $2N - 10$ if $N \equiv 0 \pmod 4$, whereas $N - 3$ would suffice for real charges. Using the gravitational anomaly as well, we show that the spectrum of Dimopoulos, Raby and Susskind has the least possible number of fermions for $N \le 8$ but not for $N \ge 9$: at $N = 9$ eleven composites suffice instead of fifteen.
+Perturbative cubic 't~Hooft anomaly matching for a compact $\U(1)^n$ global symmetry in $3+1$ dimensions writes the anomaly polynomial $\cA$ as a sum of cubes of integral linear forms, one for each massless Weyl fermion of a free infrared theory. The minimal number of fermions is therefore the \emph{integral Waring rank} $\RZ(\cA)$, an arithmetic refinement of the real rank $\RR(\cA)$ that would apply if charges were not quantized. We characterize the forms of finite rank and prove a $2$-adic bound $\RZ(\cA) \ge 2\,(n - \kappa_2(\cA)) - \rho_2(\cA)$ in terms of invariants of the anomaly tensor modulo $2$ and $8$; it gives $\RZ = 2n = 2\RR$ for $2\sum_i x_i^3$. The integral rank is not additive: $\RZ(3x^3 + 3y^3) = 5$, although $\RZ(3x^3) = 3$. For the chiral $\SU(N)$ gauge theory with an antisymmetric tensor and $N - 4$ antifundamentals, we work on the maximal torus of the faithfully acting flavor symmetry. For even $N$, any infrared phase that preserves this torus and matches its anomaly with free massless fermions contains at least $2N - 9$ of them if $N \equiv 2 \pmod 4$ and $2N - 10$ if $N \equiv 0 \pmod 4$, whereas $N - 3$ would suffice for real charges. Using the gravitational anomaly as well, we show that the spectrum of Dimopoulos, Raby and Susskind has the least possible number of fermions for $N \le 8$ but not for $N \ge 9$: at $N = 9$ eleven allowable charge rows suffice in these matching equations instead of fifteen. We prove that the minimum torus anomaly-matching charge count grows linearly in the flavor rank for both antisymmetric and symmetric theories, resolving the growth-order question in this charge-lattice model. A parity-pair obstruction modulo four also strengthens the original two-adic bound by two for an explicit seven-variable cubic with real rank at most fifteen and integral rank at least sixteen.
 \end{abstract}
 
 \section{Introduction}
@@ -75,6 +79,7 @@ In this paper we identify $N_f^{\min}(\cA)$ with the \emph{integral Waring rank}
     \item \textbf{Chiral $\SU(N)$ on the faithful torus (Lemma~\ref{lem:faithful}, Theorem~\ref{thm:faithful}).} In the chiral $\SU(N)$ gauge theory with one antisymmetric tensor $A$ and $n = N-4$ antifundamentals $\bar{F}$, the torus that acts faithfully on gauge-invariant operators has charge lattice $D_n$, and fermion parity is an element of it. For even $N$, any IR phase that preserves this torus and matches its anomaly with free massless Weyl fermions contains at least $2N-9$ of them if $N \equiv 2 \pmod 4$ and at least $2N-10$ if $N \equiv 0 \pmod 4$, while $\RR \le n+1 = N-3$. For $N = 6$ the bound is attained by the three composites of Dimopoulos, Raby and Susskind. The same bounds hold for the theory with a symmetric tensor (Remark~\ref{rem:BY}).
     \item \textbf{When is the Dimopoulos--Raby--Susskind spectrum minimal? (Proposition~\ref{prop:sumrules}, Lemma~\ref{lem:residues}, Theorem~\ref{thm:DRSmin}).} Among the spectra of gauge-invariant composites that match the cubic and the gravitational anomaly of the faithful torus, theirs has the least number of fermions, $n(n+1)/2$, for $N \le 8$. For $N \ge 9$ it does not: at $N = 9$ eleven fermions suffice instead of fifteen, and for $N \equiv 1 \pmod 8$ there are spectra with $(n^2 + 12n + 3)/8$ fermions. A spectrum with fewer fermions than theirs always contains a composite of $\U(1)_X$ charge at least $5$ in absolute value.
     \item \textbf{The Cartan torus of $\SU(n)$ (Theorem~\ref{thm:root}, Corollary~\ref{cor:suN}, Proposition~\ref{prop:sharp}).} For $c \equiv 2 \pmod 4$ the restriction of $c\sum_i x_i^3$ to the root lattice $A_{n-1}$ has $\RZ \ge 2(n-1)$. Hence, for $N \equiv 2 \pmod 4$, a phase that preserves only the Cartan torus of the $\SU(n)$ flavor symmetry needs at least $2N - 10$ massless fermions, while $\RR = n$. The congruence condition cannot be weakened to ``$N$ even'': for $N = 8$ four fermions suffice. For $N = 10$ the minimum over all weights lies between $10$ and $12$.
+    \item \textbf{Four-adic refinement and linear growth (Theorems~\ref{thm:paritypair} and~\ref{thm:linear}).} An additional parity-pair obstruction raises the bound for an explicit seven-variable cubic from $14$ to $16$. With odd $X$-charge enforced, the minimum torus-only matching charge count is $\Theta(n)$ for both antisymmetric and symmetric theories, via exact signed odd-cube replacements.
 \end{enumerate}
 None of the infrared phases proposed so far for these theories lies in the ranges excluded by items~4 and~6 (see Section~\ref{sec:suN}); we regard these results as a proof of principle that charge quantization alone can double the number of massless fermions required by anomaly matching.
 
@@ -285,6 +290,76 @@ so modulo $9$ these forms take the same values as a sum of $n + 3$, respectively
 (c) The mod-$3$ analogue of Lemma~\ref{lem:so} is weaker. If $\cA = \sum_{a=1}^{M} (q^{(a)} \cdot x)^3$ has $\cA_{iii} \equiv \cA_{iij} \equiv 0 \pmod 3$ for all $i \neq j$, as for $\cA = 3\sum_i x_i^3$, then $\sum_a \big(q^{(a)}_i\big)^2 q^{(a)}_j \equiv 0 \pmod 3$ for all $i, j$, that is, $(Q^{\odot 2})^{\mathsf T} Q = 0$ over $\F_3$, where $Q^{\odot 2}$ is the entrywise square of the charge matrix. Hence $M \ge \rank_{\F_3} Q + \rank_{\F_3} Q^{\odot 2}$. The right-hand side is at most $2n$ and can be far from $M$: for the decomposition~\eqref{eq:I3} it equals $2 + 1 = 3$, while $M = 5$.
 \end{remark}
 
+\subsection{A refinement at the two-adic equality threshold}\label{sec:pairrefinement}
+The equality case of the Gram bound also constrains the next binary digit of the tensor. Here even tensor means that \emph{all} its trilinear entries, not merely the repeated-index entries appearing in the Gram matrix, are even.
+
+\begin{theorem}[Parity-pair obstruction]\label{thm:paritypair}
+Let $T$ be an even integral symmetric trilinear tensor on $\Z^n$ (so $\rho_2=0$) with $\kappa_2=0$. Nondegeneracy of the bilinear form $B(x,y)=S(x,x,y)$ on $\F_2^n$, where $S=T/2\bmod 2$, suffices for $\kappa_2=0$. If an integral decomposition has at most $2n+1$ rows with a nonzero parity residue, there is a basis $v_1,\dots,v_n$ of $\F_2^n$ such that
+\[
+S(v_i,v_j,v_k)=0\quad\text{for all pairwise distinct }i,j,k.
+\]
+In particular the absence of such a basis forces at least $2n+2$ rows with a nonzero parity residue, and hence $\RZ\ge 2n+2$.
+\end{theorem}
+\begin{proof}
+By symmetry and characteristic two, $B$ is linear in both arguments. If a class $x$ satisfies the second null condition of~\eqref{eq:null}, then $B(x,y)=0$ for every $y$, so $x=0$. The Gram form itself is zero since $T$ is even.
+
+In a decomposition, retain only the rows with a nonzero parity residue; let their number be $L$, and let $C\subseteq\F_2^L$ be the resulting evaluation code. Its dimension is $n$: the kernel of the parity charge map is a null subspace by Theorem~\ref{thm:2adic}, hence zero. Write $c\ast d$ for coordinatewise multiplication. Since $T$ is zero modulo two,
+\[
+C\ast C\subseteq C^\perp,\qquad C\subseteq C^\perp .
+\]
+Thus $L\ge 2n$. If $L=2n$, the first inclusion is already $C\ast C\subseteq C$. If $L=2n+1$, the all-ones vector belongs to $C^\perp$ and has self-dot one. By dimension, $C^\perp=C\oplus\F_2\mathbf 1$. Every product $c\ast d$ has self-dot $c\cdot d=0$, so again $c\ast d\in C$.
+
+Choose a systematic generator $[I_n\mid A]$ by changing the basis and permuting rows of the charge matrix. Coordinate products of distinct generator rows vanish in the identity block. As they belong to $C$, they vanish everywhere; hence the rows of $A$ have disjoint supports. Each row has odd weight in $A$ because the full generator row has even weight. Every column occurs in a support (zero charge residues were deleted). The sum of the $n$ positive odd weights is $L-n$, excluding $L=2n+1$. At $L=2n$ all weights equal one, giving $n$ pairs of identical independent parity labels. The self-dual triorthogonal classification at length $2n$ is classical; see Shi--Lu--Kim--Sol\'e~\cite[Theorems 6--7]{Shi2024}. Triorthogonal codes originated in magic-state distillation~\cite{BravyiHaah2012,NezamiHaah2022}; componentwise products and their evaluation-algebra viewpoint have also been extensively studied~\cite{Randriambololona2014}.
+
+Equivalently, one can obtain the needed basis without selecting a systematic generator. Pass from the closed evaluation code to the evaluations on the set of distinct nonzero parity labels. This remains a closed algebra of functions, separates its coordinates, and has full support. It contains each coordinate indicator: for a fixed coordinate, start with a codeword equal to one there; to kill another coordinate, multiply by a distinguishing codeword or by its complement on the current support (the latter is implemented as $c+cd$). Iterate over the other coordinates. The indicator basis spans this entire function space. Since evaluation is injective, pulling the indicators back gives a basis of the original $n$-dimensional binary space, with each parity row nonzero on at most one basis direction. This argument also accommodates zero and repeated labels directly.
+
+Take the dual basis to the independent parity labels and lift it to integer vectors. Each row of the original decomposition, including any even rows, takes odd values on at most one of these basis vectors. Its contribution to a three-distinct trilinear entry is therefore divisible by four. Dividing the sum by two and reducing modulo two proves the assertion.
+\end{proof}
+
+\begin{corollary}[A strict improvement in seven variables]\label{cor:7variable}
+There is a cubic in seven variables with $\kappa_2=\rho_2=0$ and $\RZ\ge16$, although Theorem~\ref{thm:2adic} alone gives only $14$.
+\end{corollary}
+\begin{proof}
+Fix $B$ to the standard dot product by taking $S_{iii}=1$ and $S_{iij}=0$ for $i\ne j$, with all unordered three-distinct entries arbitrary. There are $2^{35}$ choices. For any basis, the vanishing of the three-distinct entries determines all of the tensor, because the other entries are prescribed by $B$. Permuting the basis does not change the condition. But the number of unordered bases is
+\[
+\frac{\prod_{i=0}^{6}(2^7-2^i)}{7!}
+=32{,}509{,}919{,}232 < 2^{35}=34{,}359{,}738{,}368.
+\]
+Hence some $T=2S$ satisfy the obstruction. The lifted tensor is integral and even so belongs to the cube lattice by Lemma~\ref{lem:domain}.
+\end{proof}
+
+A particularly symmetric explicit example is
+\[
+2\sum_{i=1}^7 x_i^3+12\sum_{(i,j,k)\in\mathcal J} x_i x_j x_k,
+\qquad
+\mathcal J=\{123,145,167,246,257,347,356\},
+\]
+where the triples are the lines of the Fano plane, written without commas. The factor $12$ is the polynomial coefficient, not the tensor coefficient (the latter is two). To certify the absence of a basis, encode vectors of $\F_2^7$ by seven-bit integers. Enumerate increasing independent tuples: append a larger nonzero vector outside the span and in the kernel of each functional $S(a,b,\cdot)$ from distinct previously chosen vectors. These are exactly the requirements on the extension. Every unordered basis has one increasing order. The exact counts at levels zero to seven are
+\[
+1,127,8001,166740,670600,383208,21756,0.
+\]
+Independent integer-only enumeration reproduces them. This is a finite certificate, not a search with bounded integer charges. Corollary~\ref{cor:7variable} also has the counting proof above, independent of computation. Neither result asserts $\RZ>2\RR$. The old bound is compared with the new integral obstruction; the following explicit real-rank upper bound proves a strict integrality gap.
+
+For this Fano example there is also an explicit upper bound $\RZ\le29$. Identify the seven indices with the nonzero elements of $\F_2^3$ and, for each $s\in\F_2^3$, let $L_s^+$ and $L_s^-$ be the sums of variables with $s\cdot i=0$ and $s\cdot i=1$ respectively. The sum of $(L_s^+)^3-(L_s^-)^3$ over all eight $s$ equals $12\sum_{\mathcal J}x_i x_j x_k$: diagonal and repeated-index coefficients cancel, as do three independent points (one all-positive and one all-negative character); a line gives two all-positive and no all-negative characters. The empty minus form for $s=0$ is omitted, giving fifteen cubes; adding fourteen diagonal unit cubes proves the upper bound. All symmetric coefficients are also checked by exact integer expansion.
+
+There is a shorter real decomposition. Write $W_s=L_s^+-L_s^-$.
+The orthogonality of the eight sign characters gives
+\[
+\sum_{s\in\F_2^3} W_s^3=48\sum_{\mathcal J}x_i x_j x_k .
+\]
+Indeed every repeated-index term has a nontrivial character,
+as does every three-distinct product off a Fano line; on a line
+the character is trivial and its polynomial coefficient is $6\cdot8=48$.
+Thus $\frac14\sum_sW_s^3+2\sum_i x_i^3$ is the displayed Fano cubic.
+Absorb each real coefficient into the linear form using its real cube
+root. This gives
+\[
+\RR\le 15<16\le\RZ\le29 .
+\]
+There is no assertion that the real or integral rank equals either
+upper bound.
+
+
 \section{Application to Chiral \texorpdfstring{$\SU(N)$}{SU(N)} Gauge Theories}\label{sec:suN}
 
 We now apply the $2$-adic method to a classic $3+1$D non-supersymmetric chiral gauge theory whose IR phase remains under debate~\cite{Dimopoulos1980,Bolognesi2020,Bolognesi2021,Csaki2021,Smith2022}: $\SU(N)$, $N \ge 5$, with one antisymmetric tensor $A$ in the $\mathbf{\frac{N(N-1)}{2}}$ representation and $n = N - 4$ antifundamentals $\bar{F}_i$ in the $\bar{\mathbf{N}}$ representation. Its anomaly-free continuous flavor symmetry is $\SU(n) \times \U(1)_X$, up to a discrete quotient that will be important.
@@ -459,12 +534,67 @@ In the first two cases $|A_i| = 3$ and hence $u(A_i) = 0$ for all $i$, so no fer
 
 (b) For $N = 9$ the minimal number of fermions is $7$, $9$ or $11$: it is odd, and at least $n + 1 = 6$ by Proposition~\ref{prop:sumrules}. A computer search finds no spectrum with $7$ fermions and charges $|m_i| \le 20$, and none with $9$ fermions and $|m_i| \le 8$.
 
-(c) By parts (b) and (c) of Theorem~\ref{thm:DRSmin}, the minimal number of fermions is at most $n^2/8 + O(n)$ for all $N$, asymptotically a quarter of $n(n+1)/2$, while for even $N$ it is at least $2N - 10$ by Corollary~\ref{cor:faithful}. We do not know its order of growth.
+(c) By parts (b) and (c) of Theorem~\ref{thm:DRSmin}, the minimal number of fermions is at most $n^2/8 + O(n)$ for all $N$, asymptotically a quarter of $n(n+1)/2$, while for even $N$ it is at least $2N - 10$ by Corollary~\ref{cor:faithful}. The linear-size construction of Theorem~\ref{thm:linear} below determines its order of growth.
 \end{remark}
 
 \begin{remark}[Symmetric Tensor]\label{rem:BY}
 For the $\SU(N)$ gauge theory with a symmetric tensor $S$ and $n = N + 4$ antifundamentals~\cite{Bars1981}, the same analysis applies with $\nu = (N+2; 1, \dots, 1)$. The charge lattice is again $D_n$; equation~\eqref{eq:thetas} (with $\theta_S$ in place of $\theta_A$) and Lemma~\ref{lem:faithful}(a) hold unchanged; the cubic anomaly is again $N p_3 + 3 p_1 p_2$, now with $N = n - 4$; $g_{\mathrm{UV}} = (n-1)\,(1, \dots, 1)$; and both anomalies are matched by the $n(n-1)/2$ composites $S \bar{F}_i \bar{F}_j$, $i < j$, of charges $e_i + e_j$. In~\eqref{eq:tau} only $\tau_{iin} = \tau_{inn} = N + 3$ and $\tau_{nnn} = n(n-1)/2$ change, and their parities do not. Hence, for even $N \ge 4$, $\RZ \ge 2n - 1 = 2N + 7$ if $N \equiv 2 \pmod 4$ and $\RZ \ge 2n - 2 = 2N + 6$ if $N \equiv 0 \pmod 4$, and Proposition~\ref{prop:sumrules} holds with $n(n+1)/2$ replaced by $n(n-1)/2$, $N - 2$ by $N + 2$ and $n + 1$ by $n - 1$.
 \end{remark}
+
+\subsection{The order of growth on the faithful torus}\label{sec:lineargrowth}
+The quadratic-size construction in Theorem~\ref{thm:DRSmin}(b)--(c) can be compressed to linear size. The point is that large integer coefficients need not be implemented by repeated unit charges. We require each coefficient replacement to preserve the odd $X$-charge condition; unrestricted signed-cube representations are not sufficient.
+
+\begin{lemma}[Signed odd cubes]\label{lem:oddcubes}
+Every integer $M$ is a sum of at most five cubes of odd integers when $M$ is odd, and at most six when $M$ is even.
+\end{lemma}
+\begin{proof}
+Put $r=0$ for odd $M$ and $r=1$ otherwise. Cubing permutes the odd residue classes modulo $48$: indeed $a^9\equiv a\pmod{48}$ for odd $a$, by $a^4\equiv1\pmod{16}$ and the cubing identity modulo three. Choose an odd $v$ with $v^3\equiv M-r-24\pmod{48}$. Then $b=(M-r-v^3)/24$ is odd, and
+\[
+M=(b+2)^3+(b-2)^3+(-b)^3+(-b)^3+v^3+r .
+\]
+Here the last term is absent or the cube of one. All listed bases are odd and hence nonzero. This is an elementary signed-cube construction; no historical novelty is claimed for the finite-difference identity.
+\end{proof}
+
+Let $M_A(n)$ denote the minimum size of a list of charges of odd $X$-charge matching both perturbative anomaly forms of the antisymmetric theory with $n=N-4$. Likewise let $M_S(n)$ denote the minimum for the symmetric theory with $n=N+4$. These are minima in the charge-lattice model, not statements of existence of massless composite states.
+
+\begin{theorem}[Linear-size anomaly matching]\label{thm:linear}
+For the algebraic charge-list models and every $n\ge5$,
+\[
+n\le M_A(n)\le12n+7,\qquad
+n\le M_S(n)\le12n+7.
+\]
+In particular both minima are of order $\Theta(n)$. On $n=8k+5$ the bounds improve to $M_A(n)\le7n+6$ and $M_S(n)\le7n+7$, with the roles reversed on $n=8k+3$. If the corresponding odd-cube parameter $k+1$ or $k$ is odd, one may use at most five blocks instead of six.
+\end{theorem}
+\begin{proof}
+Let $\mathbf 1=(1,\dots,1)$. Start with the $n$ charges $e_i+\mathbf 1$, giving
+\[
+\sum_i(x_i+p_1)^3=p_3+3p_1p_2+(n+3)p_1^3,
+\qquad\sum_i(e_i+\mathbf 1)=(n+1)\mathbf 1.
+\]
+For each odd integer $u$ add the block of $n+1$ charges
+\[
+(2u e_i)_{i=1}^n,\qquad -2u\mathbf 1 .
+\]
+Its cubic contribution is $8u^3(p_3-p_1^3)$, and its linear contribution is zero. On $n=8k+5$, the three types of $X$-charge are $(n+1)/2=4k+3$, $u$, and $-nu$, all odd. Thus every row belongs to $D_n$ with the required parity.
+
+For the antisymmetric theory take a list of odd $u$ with $\sum u^3=k+1$, of length $L\le6$ by Lemma~\ref{lem:oddcubes}. The coefficients are then $1+8(k+1)=n+4$ for $p_3$, $3$ for $p_1p_2$, and $n+3-8(k+1)=0$ for $p_1^3$. The gravitational sum is unchanged, so the exact data of~\eqref{eq:AUVfull} are matched by $n+L(n+1)$ rows.
+
+For the symmetric theory of Remark~\ref{rem:BY}, take $\sum u^3=k$ and append one extra charge $-2\mathbf 1$ of odd $X$-charge $-n$. Now the coefficient of $p_3$ is $1+8k=n-4$, and that of $p_1^3$ is $n+3-8k-8=0$. The gravitational sum is $(n-1)\mathbf 1$ as required. The count is $n+L(n+1)+1$.
+
+For the complementary progression $n=8k+3$, start instead with the $n$ charges $\mathbf1-e_i$. Their cubic is
+\[
+\sum_i(p_1-x_i)^3=-p_3+3p_1p_2+(n-3)p_1^3,
+\]
+and their gravitational vector is $(n-1)\mathbf1$. Their $X$-charge is $(n-1)/2=4k+1$, odd. Add the same blocks of odd $u$. For the symmetric theory choose $\sum u^3=k$, obtaining $-1+8k=n-4$ on $p_3$ and zero on $p_1^3$. For the antisymmetric theory choose $\sum u^3=k+1$ and append $+2\mathbf1$ of odd $X$-charge $n$, obtaining $-1+8(k+1)=n+4$, zero on $p_1^3$, and gravitational vector $(n+1)\mathbf1$. These base counts are at most $7n+6$ and $7n+7$, respectively.
+
+Extend from $n$ to $n+1$ by a zero coordinate on the existing rows, and add the $n$ charges $e_i+e_{n+1}$; for the antisymmetric theory also add $2e_{n+1}$. These have $X$-charge one. With $y$ the new variable the pair charges give $p_3+3yp_2+3y^2p_1+n y^3$, with $8y^3$ additionally supplied by the last axis in the antisymmetric case. These are precisely the cubic differences, and the gravitational differences are respectively $(1,\dots,1,n+2)$ and $(1,\dots,1,n)$. This verifies both extensions.
+
+For arbitrary $n\ge5$ choose the largest $n_0\le n$ of the form $8k+3$ or $8k+5$. Then $d=n-n_0\le5$.
+Both base counts are at most $7n_0+7$ and each step adds at most $n$ charges. Consequently both counts are at most $7n_0+7+dn\le12n+7$.
+The contracted quadratic form in Proposition~\ref{prop:sumrules} and Remark~\ref{rem:BY} is positive definite, so in both cases there are at least $n$ positive-$X$-charge rows. This gives the lower bounds and the stated order of growth.
+\end{proof}
+
+The theorem is algebraic for all $n\ge5$. Its chiral antisymmetric application has $N\ge5$, $n=N-4$ (so $n\ge5$ means $N\ge9$; the smaller cases were treated above); the symmetric application uses $N\ge3$, $n=N+4$. The exact linear-count result closes the growth-order question left by the quadratic construction. It does not resolve the best constant or the exact minimum at $N=9$. The bound permits unbounded charges as $n$ increases: choosing the residue representative $v$ in $[-23,23]$ gives axial magnitudes $O(n)$ and hence uniform $X$-charges of order at most $O(n^2)$. It does not require the rows to fill nonabelian multiplets or guarantee a massless realization. Other anomaly constraints and strong-coupling dynamics are outside the charge-list theorem. The signed-cube construction is related to classical methods of integer anomaly cancellation (e.g.~\cite{Batra2006,Costa2019}), but the present constraint is a specified nonzero torus anomaly with odd $X$-charge, not the vanishing-anomaly parametrization or its unconstrained completion. The targeted literature search found no equivalent growth law; this is not a claim of established historical priority.
 
 \subsection{The Cartan Torus of \texorpdfstring{$\SU(n)$}{SU(n)} Alone}\label{sec:cartan}
 
@@ -573,18 +703,26 @@ Two caveats limit the physical reach of these statements. First, none of the IR 
 Framing $\U(1)^n$ 't~Hooft anomaly matching as an integral Waring problem opens several natural directions:
 \begin{enumerate}
     \item \textbf{Mixed $\U(1)$--gravity anomalies:} Matching $g = \sum_a q^{(a)}$ in addition to $\cA$ can only raise the minimal number of fermions, $\RZ(\cA, g) \ge \RZ(\cA)$, and sometimes does (Remark~\ref{rem:min}); Lemma~\ref{lem:domain} characterizes the realizable pairs $(\cA, g)$. In Section~\ref{sec:suN} the gravitational anomaly enters through the sum rules of Proposition~\ref{prop:sumrules} and, in an essential way, through Lemma~\ref{lem:residues} and Theorem~\ref{thm:DRSmin}(a); a general lower bound for $\RZ(\cA, g)$ of this kind would be of interest.
-    \item \textbf{Larger gaps:} Theorem~\ref{thm:2adic} cannot give more than $2n$, and by Remark~\ref{rem:kappa}(c) no argument that is valid over the $2$-adic integers can do better for diagonal forms. Proposition~\ref{prop:nonadd} shows that the obvious candidates for a larger gap, $3\sum_i x_i^3$ and $4\sum_i x_i^3$, do not have rank $3n$ and $4n$, and Remark~\ref{rem:nonadd}(b) shows that the congruence obstructions modulo $9$ behind the one-variable gaps do not scale with $n$. Proposition~\ref{prop:binary} gives $\RZ = 3\RC = 2\RR$ for a binary form; we do not know the rank of a direct sum of several copies of it, and in view of Proposition~\ref{prop:nonadd} there is no reason to expect additivity. Whether $\RZ \ge \gamma\,\RR$ with $\gamma > 2$ is possible for large $n$ is open.
-    \item \textbf{Sharpness:} On the faithful torus the minimal number of fermions in a spectrum of gauge-invariant composites is $n(n+1)/2$ for $N \le 8$ (Theorem~\ref{thm:DRSmin}). For $N = 9$ it is $7$, $9$ or $11$, and for large $N$ we only know that it lies between a linear lower bound (for even $N$) and an upper bound of order $n^2/8$ (Remark~\ref{rem:beyond}). On the root lattice the exact value is open as well: $10 \le \RZ(\cA_{10}) \le 12$, and we do not know whether $\RZ(\cA_N) \le 2n$ for $N = 14, 18, 22$.
+    \item \textbf{Larger gaps:} Theorem~\ref{thm:2adic} cannot give more than $2n$, and by Remark~\ref{rem:kappa}(c) no argument that is valid over the $2$-adic integers can do better for diagonal forms. Proposition~\ref{prop:nonadd} shows that the obvious candidates for a larger gap, $3\sum_i x_i^3$ and $4\sum_i x_i^3$, do not have rank $3n$ and $4n$, and Remark~\ref{rem:nonadd}(b) shows that the congruence obstructions modulo $9$ behind the one-variable gaps do not scale with $n$. Proposition~\ref{prop:binary} gives $\RZ = 3\RC = 2\RR$ for a binary form; we do not know the rank of a direct sum of several copies of it, and in view of Proposition~\ref{prop:nonadd} there is no reason to expect additivity. Whether $\RZ \ge \gamma\,\RR$ with $\gamma > 2$ is possible for large $n$ is open. Theorem~\ref{thm:paritypair} and Corollary~\ref{cor:7variable} strengthen the finite-rank arithmetic obstruction beyond the original Gram bound, and yield a strict arithmetic gap $\RR\le15<16\le\RZ$ for the explicit Fano cubic. They do not establish its exact real rank or a ratio exceeding two.
+    \item \textbf{Sharpness:} On the faithful torus the minimal number of fermions in a spectrum of gauge-invariant composites is $n(n+1)/2$ for $N \le 8$ (Theorem~\ref{thm:DRSmin}). For $N = 9$ it is $7$, $9$ or $11$, and for large $N$ Theorem~\ref{thm:linear} proves linear growth, with the optimal constant still open. On the root lattice the exact value is open as well: $10 \le \RZ(\cA_{10}) \le 12$, and we do not know whether $\RZ(\cA_N) \le 2n$ for $N = 14, 18, 22$.
     \item \textbf{Broader chiral gauge theories:} Remark~\ref{rem:BY} covers the theories with a symmetric tensor. For $\psi\chi\eta$ models and other chiral theories one has to determine the faithful torus and compute $\rho_2$ and $\kappa_2$ of the corresponding cubic forms.
 \end{enumerate}
 
+\section*{Verification scope}
+
+The companion archive includes the complete original manuscript and numerical scripts byte-for-byte. Both original quick and long bounded-search scripts were rerun independently with existing software, and their output matched the archived expected outputs byte-for-byte. The search bounds are those of the original paper; finite searches are not certification of unbounded charge minima.
+
+For the new results, Lean 4.34.1 with pinned Mathlib verifies the signed odd-cube lemma; the actual finite charge lists with coordinate sum $2\bmod4$; the exact integer cubic and gravitational identities, including extension to all $n\ge5$; polarization and actual tensor coefficients; and the rational matrix rank lower bound. The declarations \texttt{improved\_GG\_order} and \texttt{improved\_BY\_order} give the sharpened $12n+7$ bounds and the lower bound of Theorem~\ref{thm:linear} on the stated charge-list models. This checks the row-count lower bound, not the stronger positive-$X$ signature interpretation or the physical realization of these charges.
+
+For Theorem~\ref{thm:paritypair} the actual binary submodule dimension and coordinatewise-product closure, coordinate fiber and odd-support arguments, and integer mod-four lifting are checked. The Fano finite search uses ordinary kernel decision proofs, including search completeness, symbolic tensor contractions, and an actual basis exclusion, not a supplied numerical table or a solver oracle. The declaration \texttt{WaringParity.eval\_basis} constructs the needed binary basis from the closed evaluation algebra on distinct nonzero residue rows. The declarations \texttt{FanoSearch.rank\_fano\_full} and \texttt{FanoSearch.rank\_fano\_odd} then prove the actual Fano tensor lower bound without a supplied parity-pair basis (at least sixteen rows with a nonzero parity residue). Finally \texttt{FanoSearch.polynomial\_fano\_rank} checks polarization from the literal displayed polynomial to the integral tensor lower bound. The general $\kappa_2=0$ criterion and counting estimate are written arguments. The mixed fifteen-cube and eight-sign Walsh identities are also checked in Lean over every commutative ring; exact integer coefficient checks accompany the 29-row construction, and the real-rank upper bound uses the written cube-root rescaling. Earlier paper claims have their original written proofs and bounded scripts, not a new complete Lean formalization. The archive lists exact sources, dependency revision, commands, checksums and native replay logs. No new axioms are introduced beyond the standard Lean axioms used by the checked declarations.
+
 \section*{Code Availability}
 
-The programs used for the computer searches and checks quoted in this paper are available at \url{https://github.com/alirezmota-zo/waring-rank-anomaly-matching} and are archived with this preprint on Zenodo, \href{https://doi.org/10.5281/zenodo.25401620}{doi:10.5281/zenodo.25401620}.
+The programs used for the computer searches and checks quoted in this paper are available at \url{https://github.com/alirezmota-zo/waring-rank-anomaly-matching}; the revised companion contains the exact finite parity-basis checks and Lean source and replay receipts. The earlier Zenodo record was withdrawn.
 
 \section*{Authorship and Use of AI Tools}
 
-The research program was conceived by Ali Reza Motavalli. The arguments were developed, and the paper was written up, with Gemini~4~Neon (Google) and Claude (Anthropic). The proofs have not yet been independently verified and still require verification. The author takes full responsibility for all content of this paper.
+Ali Reza Motavalli contributed to problem selection, critical interrogation of intermediate arguments, and direction of solution strategies. The original arguments and drafting used Gemini~4~Neon (Google) and Claude (Anthropic). OpenAI ChatGPT and Codex assisted with mathematical development, formalization, computation and drafting of this revision. The author takes responsibility for the content. This is an unrefereed preprint, and the machine checks and AI audits are not independent human peer review.
 
 \begin{thebibliography}{99}
 
@@ -726,6 +864,31 @@ S.~Bolognesi, K.~Konishi, and A.~Luzio,
 ``Dynamical Abelianization and anomalies in chiral gauge theories,''
 \textit{JHEP} \textbf{12} (2022), 110,
 \href{https://arxiv.org/abs/2206.00538}{arXiv:2206.00538}.
+
+\bibitem{BravyiHaah2012}
+S.~Bravyi and J.~Haah, Magic-state distillation with low overhead,
+\emph{Phys. Rev. A} \textbf{86}, 052329 (2012),
+\href{https://arxiv.org/abs/1209.2426}{arXiv:1209.2426}.
+\bibitem{NezamiHaah2022}
+S.~Nezami and J.~Haah, Classification of small triorthogonal codes,
+\emph{Phys. Rev. A} \textbf{106}, 012437 (2022),
+\href{https://arxiv.org/abs/2107.09684}{arXiv:2107.09684}.
+\bibitem{Randriambololona2014}
+H.~Randriambololona, On products and powers of linear codes under componentwise multiplication,
+\href{https://arxiv.org/abs/1312.0022}{arXiv:1312.0022v3} (2014).
+\bibitem{Shi2024}
+M.~Shi, H.~Lu, J.-L.~Kim, and P.~Sol\'e,
+\emph{Triorthogonal Codes and Self-dual Codes},
+\textit{Quantum Information Processing} \textbf{23} (2024), article 280,
+\href{https://doi.org/10.1007/s11128-024-04485-9}{doi:10.1007/s11128-024-04485-9},
+\href{https://arxiv.org/abs/2408.09685v1}{arXiv:2408.09685v1}.
+
+\bibitem{Batra2006}
+P.~Batra, B.~A.~Dobrescu, and D.~Spivak,
+\emph{Anomaly-Free Sets of Fermions},
+\textit{J. Math. Phys.} \textbf{47} (2006), 082301,
+\href{https://doi.org/10.1063/1.2222081}{doi:10.1063/1.2222081},
+\href{https://arxiv.org/abs/hep-ph/0510181}{arXiv:hep-ph/0510181}.
 
 \end{thebibliography}
 

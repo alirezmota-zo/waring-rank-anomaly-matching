@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint."
+title: "Arithmetic Lower Bounds on Chiral Fermion Spectra via the Integral Waring Rank of U(1)^n 't Hooft Anomalies"
+authors:
+  - family-names: Motavalli
+    given-names: Ali Reza
+    orcid: "https://orcid.org/0009-0002-7640-125X"
+date-released: 2026-12-25
+url: "https://github.com/alirezmota-zo/waring-rank-anomaly-matching"
+license: CC-BY-4.0
+preferred-citation:
+  type: unpublished
+  title: "Arithmetic Lower Bounds on Chiral Fermion Spectra via the Integral Waring Rank of U(1)^n 't Hooft Anomalies"
+  authors:
+    - family-names: Motavalli
+      given-names: Ali Reza
+      orcid: "https://orcid.org/0009-0002-7640-125X"
+  year: 2026
+  url: "https://github.com/alirezmota-zo/waring-rank-anomaly-matching"

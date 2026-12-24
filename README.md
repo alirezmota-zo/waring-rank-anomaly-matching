@@ -1,29 +1,19 @@
-# Arithmetic lower bounds on chiral fermion spectra via the integral Waring rank of U(1)^n 't Hooft anomalies
+# Arithmetic Lower Bounds on Chiral Fermion Spectra via the Integral Waring Rank of U(1)^n 't Hooft Anomalies
 
-**Ali Reza Motavalli** · Preprint, 19 December 2026 · [Zenodo record](https://doi.org/10.5281/zenodo.25401620) · CC BY 4.0
+**Ali Reza Motavalli** · Independent researcher · Revised unrefereed preprint, 25 December 2026 · [ORCID](https://orcid.org/0009-0002-7640-125X) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-[Read the paper](./Waring-Rank-Anomaly-Matching.pdf) · [LaTeX source](./Waring-Rank-Anomaly-Matching.tex) · [Verification scripts](./scripts) · [SHA-256 digests](./SHA256SUMS)
+[Read the paper](Waring-Rank-Anomaly-Matching.pdf) · [LaTeX source](Waring-Rank-Anomaly-Matching.tex) · [Source and verification archive](Waring-Rank-Source-and-Checks.zip) · [Original numerical scripts](scripts) · [SHA-256 digests](SHA256SUMS)
 
-Perturbative cubic 't Hooft anomaly matching for a compact U(1)^n global symmetry in 3+1 dimensions writes the anomaly polynomial as a sum of cubes of integral linear forms, one for each massless Weyl fermion of a free infrared theory. The least number of fermions is therefore the *integral Waring rank* of the anomaly polynomial, an arithmetic refinement of the real rank that would apply if charges were not quantised.
+The revised paper relates integral Waring rank to perturbative cubic and gravitational torus anomaly matching. Its new results establish linear growth of the minimum charge-list size, n ≤ M ≤ 12n + 7, for both antisymmetric and symmetric chiral SU(N) charge-lattice models (algebraic n ≥ 5), and a strict real–integral Waring-rank separation for an explicit seven-variable Fano cubic: real rank ≤ 15 < 16 ≤ integral rank ≤ 29. Neither the exact ranks nor a ratio exceeding two is asserted. The torus results do not establish physical existence of a spectrum of nonabelian composites, nor infrared dynamics.
 
-The paper characterises the cubic forms of finite integral rank and proves a 2-adic lower bound, R_Z(A) ≥ 2(n − κ₂(A)) − ρ₂(A), in terms of invariants of the anomaly tensor modulo 2 and 8. For 2(x₁³ + … + xₙ³) the bound gives R_Z = 2n, twice the real rank. The integral rank is not additive: R_Z(3x³ + 3y³) = 5, although R_Z(3x³) = 3.
+## Verification and scope
 
-The application is to the chiral SU(N) gauge theory with an antisymmetric tensor and N − 4 antifundamentals, on the maximal torus of the faithfully acting flavour symmetry. For even N, any infrared phase that preserves this torus and matches its anomaly with free massless fermions contains at least 2N − 9 of them if N ≡ 2 (mod 4) and 2N − 10 if N ≡ 0 (mod 4), whereas N − 3 would suffice for real charges. With the gravitational anomaly as well, the spectrum of Dimopoulos, Raby and Susskind has the least possible number of fermions for N ≤ 8 but not for N ≥ 9: at N = 9 eleven composites suffice instead of fifteen.
+The archive includes 27 Lean 4.34.1 modules with pinned Mathlib, strict compilation and native replay receipts, and exact Fano search and anomaly-spectrum checks. The actual Fano polynomial lower bound and the linear charge-count inequalities are verified. The written arguments include the general null-subspace criterion and the physical interpretation of the torus charge-lattice model. The original manuscript and scripts remain byte-for-byte in the archive, and the original scripts remain unchanged in this repository. Original bounded searches are not proofs outside their stated ranges.
 
-## Status
+Earlier work on triorthogonal codes and integer anomaly-free charge constructions is credited in the manuscript. The new contributions are the parity lifting, explicit Fano rank obstruction and linear upper construction for the specified models; the comparisons are not a guarantee of historical priority. The earlier Zenodo record was voluntarily withdrawn.
 
-This paper has not been peer reviewed, and its proofs have not been independently verified. As its closing section states, the research programme was conceived by Ali Reza Motavalli, and the arguments were developed, and the paper was written up, with Google's Gemini 4 Neon and Anthropic's Claude. The author takes full responsibility for the content.
+The preceding public manuscript is retained at the immutable [prior main commit](https://github.com/alirezmota-zo/waring-rank-anomaly-matching/tree/e7a5cea1e2d460f8f5348910d651547383fe6821).
 
-## Scripts
+## Authorship and AI assistance
 
-The [`scripts`](./scripts) folder holds the programs behind the computer searches and checks quoted in the paper. Its [README](./scripts/README.md) lists which script supports which statement. They need Python 3 with NumPy, and a C compiler.
-
-    cd scripts
-    sh run_quick.sh     # about 4 minutes
-    sh run_long.sh      # about 15 CPU-minutes
-
-The expected output of both runs is included. The searches are exhaustive only within the stated ranges; they are not proofs of the corresponding unbounded statements.
-
-## Typesetting
-
-Run `pdflatex Waring-Rank-Anomaly-Matching.tex` twice.
+The author contributed to problem selection, critical interrogation of intermediate arguments and direction of solution strategies. OpenAI ChatGPT and Codex assisted with mathematical development, formalization, calculation and drafting; Google Gemini assisted with mathematical critique and refinement. The original work additionally credited Anthropic Claude. The manuscript has not undergone independent human peer review.
