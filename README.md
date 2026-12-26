@@ -31,3 +31,7 @@ The author contributed to problem selection, critical interrogation of intermedi
 ## Revision record
 
 The [revision record](REVISION-2026-12-26.md) distinguishes these edits from the earlier proof checks.
+
+---
+
+[Voluntary gifts](https://alirezmota-zo.github.io/donate)
