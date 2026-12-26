@@ -1,6 +1,8 @@
 # Arithmetic Lower Bounds on Chiral Fermion Spectra via the Integral Waring Rank of U(1)^n 't Hooft Anomalies
 
-**Revision of 26 December 2026.** The byline, dedication and contribution statement have been standardized. The statements, assumptions and proof arguments are unchanged.
+**Revision of 26 December 2026.** Theorem 12 now cites [Randriambololona, proof of Theorem 2.35 and Corollary 2.36(ii),(iv)](https://arxiv.org/pdf/1312.0022v3#page=25) for the indicator construction and disjoint-support basis. The abstract and discussion specify the charge-lattice model and the physical scenarios considered.
+
+The byline, dedication and contribution statement have been standardized.
 
 **Ali Reza Motavalli** · Independent researcher · Revised unrefereed preprint, 26 December 2026 · [ORCID](https://orcid.org/0009-0002-7640-125X) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
@@ -20,8 +22,8 @@ The preceding public manuscript is retained at the immutable [prior main commit]
 
 The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies.
 
-**AI assistance.**  OpenAI ChatGPT and Codex assisted with mathematical development, formalization, calculation and drafting; Google Gemini assisted with mathematical critique and refinement. The original work additionally credited Anthropic Claude. The manuscript has not undergone independent human peer review.
+**AI assistance.**  The 19 December 2026 manuscript credits Google Gemini 4 Neon and Anthropic Claude for assistance with the arguments and drafting. The 25 December 2026 revision credits OpenAI ChatGPT and Codex for assistance with mathematical development, formalization, computation and drafting. OpenAI Codex assisted with citation review, editing and typesetting for the 26 December 2026 revision. The manuscript has not undergone independent human peer review.
 
 ## Revision record
 
-OpenAI Codex assisted with the citation review, editing and typesetting of this revision. The [revision record](REVISION-2026-12-26.md) distinguishes these edits from the earlier proof checks. The original contribution disclosures remain in the manuscripts.
+The [revision record](REVISION-2026-12-26.md) distinguishes these edits from the earlier proof checks.
